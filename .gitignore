@@ -1,0 +1,7 @@
+# Служебные файлы систем и редакторов — в репозиторий не попадают
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+*.log

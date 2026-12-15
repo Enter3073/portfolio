@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- Язык страницы — русский: так браузер правильно переносит слова, а скринридер читает по-русски -->
+<html lang="ru">
+
+<head>
+    <!-- Кодировка UTF-8, чтобы кириллица отображалась без «кракозябр» -->
+    <meta charset="UTF-8">
+    <!-- viewport: ширина страницы = ширине экрана устройства, без этого телефон покажет «уменьшенный компьютер» -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Мета-теги для поисковиков: заголовок вкладки и краткое описание сайта -->
+    <title>Марк Литвин — портфолио</title>
+    <meta name="description" content="Портфолио Марка Литвина, студента группы БПИ-24-РП2: работы по вёрстке веб-страниц, таблица практик и форма обратной связи.">
+
+    <!-- Open Graph: как ссылка на сайт будет выглядеть при отправке в мессенджере или соцсети -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Марк Литвин — портфолио">
+    <meta property="og:description" content="Работы по вёрстке веб-страниц: HTML, CSS, JavaScript, Figma, Tilda.">
+    <meta property="og:image" content="assets/images/og-image.png">
+    <meta property="og:locale" content="ru_RU">
+
+    <!-- Иконка сайта во вкладке браузера (favicon): SVG для новых браузеров, PNG — запасной вариант -->
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+
+    <!-- Заранее загружаем шрифт, чтобы текст быстрее показался нужным шрифтом -->
+    <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Подключаем внешний файл стилей. На сайте — сжатая (минифицированная) версия, исходник с комментариями — css/style.css -->
+    <link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body>
+    <!-- ========== ШАПКА САЙТА ========== -->
+    <header class="header">
+        <div class="container header__inner">
+            <!-- Логотип — ссылка наверх страницы -->
+            <a class="logo" href="#about">Марк Литвин</a>
+
+            <!-- Навигация: список ссылок на разделы страницы (якоря #id) -->
+            <nav class="nav" aria-label="Разделы сайта">
+                <ul class="nav__list">
+                    <li><a class="nav__link" href="#about">Обо мне</a></li>
+                    <li><a class="nav__link" href="#works">Работы</a></li>
+                    <li><a class="nav__link" href="#practices">Практики</a></li>
+                    <li><a class="nav__link" href="#contact">Связь</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== ОСНОВНОЕ СОДЕРЖИМОЕ ========== -->
+    <main>
+
+        <!-- ----- Раздел 1. Обо мне ----- -->
+        <section class="section about" id="about">
+            <div class="container about__inner">
+                <div class="about__text">
+                    <!-- h1 — главный заголовок, на странице он один -->
+                    <h1 class="about__title">Литвин Марк Борисович</h1>
+                    <p class="about__lead">Студент, учусь вёрстке веб-страниц. Здесь собраны мои работы по курсу.</p>
+
+                    <!-- Личные данные — список «название: значение» -->
+                    <ul class="facts">
+                        <li class="facts__item"><span class="facts__name">Группа</span> БПИ-24-РП2</li>
+                        <li class="facts__item"><span class="facts__name">Номер в списке</span> [ЗАПОЛНИТЬ: номер в списке]</li>
+                        <li class="facts__item"><span class="facts__name">Город</span> Москва</li>
+                        <li class="facts__item"><span class="facts__name">Увлечения</span> Программирование</li>
+                        <li class="facts__item"><span class="facts__name">Любимые предметы</span> [ЗАПОЛНИТЬ: любимые предметы]</li>
+                    </ul>
+                </div>
+
+                <!-- Фото: figure + figcaption. alt описывает, что на картинке -->
+                <figure class="about__photo">
+                    <img class="about__img" src="assets/images/photo.webp" alt="Фото Марка Литвина" width="480" height="480">
+                    <figcaption class="about__caption">[ЗАПОЛНИТЬ: фото]</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ----- Раздел 2. Работы (портфолио) ----- -->
+        <section class="section works" id="works">
+            <div class="container">
+                <h2 class="section__title">Мои работы</h2>
+
+                <!-- Кнопки-фильтры. data-filter хранит категорию, которую покажет кнопка -->
+                <div class="filters">
+                    <button class="filter is-active" type="button" data-filter="all">Все</button>
+                    <button class="filter" type="button" data-filter="layout">Вёрстка</button>
+                    <button class="filter" type="button" data-filter="framework">Фреймворки</button>
+                    <button class="filter" type="button" data-filter="design">Дизайн</button>
+                    <button class="filter" type="button" data-filter="js">JavaScript</button>
+                </div>
+
+                <!-- Сетка карточек. Каждая карточка — li со своей категорией в data-category -->
+                <ul class="cards" id="cards">
+                    <li class="card" data-category="layout">
+                        <!-- loading="lazy" — картинка грузится, только когда до неё докрутили -->
+                        <img class="card__img" src="assets/images/work-check.webp" alt="Схема чека кофейни в виде таблицы" width="640" height="400" loading="lazy">
+                        <div class="card__body">
+                            <p class="card__tag">Вёрстка</p>
+                            <h3 class="card__title">Чек кофейни</h3>
+                            <p class="card__text">Таблица с thead, tbody, tfoot и итогом через colspan.</p>
+                            <button class="card__delete" type="button">Удалить</button>
+                        </div>
+                    </li>
+                    <li class="card" data-category="layout">
+                        <img class="card__img" src="assets/images/work-schedule.webp" alt="Схема таблицы расписания с объединённой ячейкой" width="640" height="400" loading="lazy">
+                        <div class="card__body">
+                            <p class="card__tag">Вёрстка</p>
+                            <h3 class="card__title">Расписание занятий</h3>
+                            <p class="card__text">Таблица с объединёнными ячейками colspan и rowspan.</p>
+                            <button class="card__delete" type="button">Удалить</button>
+                        </div>
+                    </li>
+                    <li class="card" data-category="layout">
+                        <img class="card__img" src="assets/images/work-adaptive.webp" alt="Одна страница на компьютере, планшете и телефоне" width="640" height="400" loading="lazy">
+                        <div class="card__body">
+                            <p class="card__tag">Вёрстка</p>
+                            <h3 class="card__title">Адаптивная страница</h3>
+                            <p class="card__text">Три вида страницы для компьютера, планшета и телефона.</p>
+                            <button class="card__delete" type="button">Удалить</button>
+                        </div>
+                    </li>
+                    <li class="card" data-category="framework">
+                        <img class="card__img" src="assets/images/work-shop.webp" alt="Схема страницы магазина с тремя карточками товаров" width="640" height="400" loading="lazy">
+                        <div class="card__body">
+                            <p class="card__tag">Фреймворки</p>
+                            <h3 class="card__title">Магазин на Bootstrap</h3>
+                            <p class="card__text">Меню, главный блок и сетка товаров на классах Bootstrap.</p>
+                            <button class="card__delete" type="button">Удалить</button>
+                        </div>
+                    </li>
+                    <li class="card" data-category="framework">
+                        <img class="card__img" src="assets/images/work-profile.webp" alt="Схема профиля разработчика с полосками навыков" width="640" height="400" loading="lazy">
+                        <div class="card__body">
+                            <p class="card__tag">Фреймворки</p>
+                            <h3 class="card__title">Профиль на Tailwind</h3>
+                            <p class="card__text">Карточка разработчика на утилитарных классах Tailwind CSS.</p>
+                            <button class="card__delete" type="button">Удалить</button>
+                        </div>
+                    </li>
+                    <li class="card" data-category="design">
+                        <img class="card__img" src="assets/images/work-figma.webp" alt="Карточка товара, выделенная рамкой в редакторе" width="640" height="400" loading="lazy">
+                        <div class="card__body">
+                            <p class="card__tag">Дизайн</p>
+                            <h3 class="card__title">Карточка в Figma</h3>
+                            <p class="card__text">Макет карточки товара в Figma и вёрстка по нему.</p>
+                            <button class="card__delete" type="button">Удалить</button>
+                        </div>
+                    </li>
+                    <li class="card" data-category="design">
+                        <img class="card__img" src="assets/images/work-tilda.webp" alt="Карточка товара в блочном редакторе" width="640" height="400" loading="lazy">
+                        <div class="card__body">
+                            <p class="card__tag">Дизайн</p>
+                            <h3 class="card__title">Карточка в Tilda</h3>
+                            <p class="card__text">Карточка товара в Zero Block и её копия на HTML и CSS.</p>
+                            <button class="card__delete" type="button">Удалить</button>
+                        </div>
+                    </li>
+                    <li class="card" data-category="js">
+                        <img class="card__img" src="assets/images/work-site.webp" alt="Окно браузера со схемой этого сайта" width="640" height="400" loading="lazy">
+                        <div class="card__body">
+                            <p class="card__tag">JavaScript</p>
+                            <h3 class="card__title">Этот сайт</h3>
+                            <p class="card__text">Итоговый проект: фильтр, карточки, таблица и форма на JS.</p>
+                            <button class="card__delete" type="button">Удалить</button>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Сообщение, когда в выбранной категории нет карточек. hidden — скрыто по умолчанию -->
+                <p class="cards__empty" id="cards-empty" hidden>В этой категории пока нет работ.</p>
+
+                <!-- Форма добавления новой карточки -->
+                <form class="add-work" id="add-work">
+                    <h3 class="add-work__title">Добавить работу</h3>
+                    <div class="add-work__row">
+                        <label class="sr-only" for="work-title">Название работы</label>
+                        <input class="field" id="work-title" type="text" placeholder="Название работы" maxlength="40">
+
+                        <label class="sr-only" for="work-category">Категория</label>
+                        <select class="field" id="work-category">
+                            <option value="layout">Вёрстка</option>
+                            <option value="framework">Фреймворки</option>
+                            <option value="design">Дизайн</option>
+                            <option value="js">JavaScript</option>
+                        </select>
+
+                        <!-- disabled: кнопка неактивна, пока поле названия пустое (включает JS) -->
+                        <button class="btn" id="work-add" type="submit" disabled>Добавить</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ----- Раздел 3. Таблица практик ----- -->
+        <section class="section practices" id="practices">
+            <div class="container">
+                <h2 class="section__title">Практики курса</h2>
+                <p class="section__hint">Нажмите на строку, чтобы отметить её. Esc очищает поиск.</p>
+
+                <!-- Поле живого поиска по таблице (событие input) -->
+                <label class="sr-only" for="table-search">Поиск по таблице</label>
+                <input class="field table-search" id="table-search" type="search" placeholder="Поиск: Figma, таблица, Bootstrap…">
+
+                <!-- Обёртка даёт горизонтальную прокрутку таблицы на узком экране -->
+                <div class="table-wrap">
+                    <table class="table" id="practice-table">
+                        <!-- caption — подпись (название) таблицы -->
+                        <caption class="table__caption">Работы по практикам и технологии в них</caption>
+                        <!-- thead — шапка в две строки:
+                             rowspan="2" растягивает ячейку на две строки вниз,
+                             colspan="3" растягивает «Технологии» на три столбца вправо -->
+                        <thead>
+                            <tr>
+                                <th rowspan="2" scope="col">№</th>
+                                <th rowspan="2" scope="col">Работа</th>
+                                <th colspan="3" scope="colgroup">Технологии</th>
+                                <th rowspan="2" scope="col">Инструмент</th>
+                            </tr>
+                            <tr>
+                                <th scope="col">HTML</th>
+                                <th scope="col">CSS</th>
+                                <th scope="col">JS</th>
+                            </tr>
+                        </thead>
+                        <!-- tbody — строки с данными (9 строк, 6 столбцов) -->
+                        <tbody>
+                            <tr><td>4</td><td>Чек кофейни</td><td>да</td><td>да</td><td>—</td><td>VS Code</td></tr>
+                            <tr><td>4</td><td>Расписание занятий</td><td>да</td><td>да</td><td>—</td><td>VS Code</td></tr>
+                            <tr><td>5</td><td>Адаптивная страница</td><td>да</td><td>да</td><td>—</td><td>DevTools</td></tr>
+                            <tr><td>6</td><td>Интернет-магазин</td><td>да</td><td>да</td><td>—</td><td>Bootstrap</td></tr>
+                            <tr><td>6</td><td>Профиль разработчика</td><td>да</td><td>да</td><td>—</td><td>Tailwind CSS</td></tr>
+                            <tr><td>6</td><td>Сравнение технологий</td><td>да</td><td>да</td><td>—</td><td>VS Code</td></tr>
+                            <tr><td>7</td><td>Карточка товара</td><td>да</td><td>да</td><td>—</td><td>Figma</td></tr>
+                            <tr><td>8</td><td>Карточка товара</td><td>да</td><td>да</td><td>—</td><td>Tilda</td></tr>
+                            <tr><td>12</td><td>Сайт-портфолио</td><td>да</td><td>да</td><td>да</td><td>Figma, Git</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-empty" id="table-empty" hidden>Ничего не найдено.</p>
+            </div>
+        </section>
+
+        <!-- ----- Раздел 4. Форма обратной связи ----- -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <h2 class="section__title">Обратная связь</h2>
+
+                <!-- novalidate отключает встроенные подсказки браузера: проверку делает наш JS,
+                     но атрибуты required, min, max остаются и описывают правила полей -->
+                <form class="form" id="contact-form" novalidate>
+                    <!-- Каждое поле: label связан с input через for="id" -->
+                    <div class="form__group">
+                        <label class="form__label" for="name">Имя</label>
+                        <input class="field" id="name" name="name" type="text" placeholder="Например, Анна" required>
+                        <p class="form__error" id="name-error"></p>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="email">Почта</label>
+                        <input class="field" id="email" name="email" type="email" placeholder="name@mail.ru" required>
+                        <p class="form__error" id="email-error"></p>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="age">Возраст</label>
+                        <!-- type="number" с границами min и max -->
+                        <input class="field" id="age" name="age" type="number" placeholder="От 14 до 99" min="14" max="99" required>
+                        <p class="form__error" id="age-error"></p>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="topic">Тема</label>
+                        <select class="field" id="topic" name="topic" required>
+                            <option value="">Выберите тему</option>
+                            <option value="work">Вопрос о работе</option>
+                            <option value="study">Учёба</option>
+                            <option value="other">Другое</option>
+                        </select>
+                        <p class="form__error" id="topic-error"></p>
+                    </div>
+
+                    <!-- fieldset + legend группируют переключатели radio. checked — выбран по умолчанию -->
+                    <fieldset class="form__group form__group--wide form__set">
+                        <legend class="form__label">Как ответить</legend>
+                        <label class="choice"><input type="radio" name="reply" value="email" checked> На почту</label>
+                        <label class="choice"><input type="radio" name="reply" value="none"> Ответ не нужен</label>
+                    </fieldset>
+
+                    <div class="form__group form__group--wide">
+                        <label class="form__label" for="message">Сообщение</label>
+                        <textarea class="field field--area" id="message" name="message" rows="4" placeholder="Не короче 10 символов" required></textarea>
+                        <p class="form__error" id="message-error"></p>
+                    </div>
+
+                    <div class="form__group form__group--wide">
+                        <label class="choice"><input id="agree" type="checkbox" name="agree" required> Согласен на обработку данных</label>
+                        <label class="choice"><input type="checkbox" name="copy" checked> Прислать копию сообщения</label>
+                    </div>
+
+                    <!-- Кнопка неактивна (disabled), пока не отмечено согласие -->
+                    <div class="form__group form__group--wide">
+                        <button class="btn" id="submit" type="submit" disabled>Отправить</button>
+                        <!-- Сюда JS выводит итог: ошибку или успех -->
+                        <p class="form__status" id="form-status"></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== ПОДВАЛ ========== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>© 2026 Марк Литвин, БПИ-24-РП2</p>
+            <a class="footer__link" href="#about">Наверх</a>
+        </div>
+    </footer>
+
+    <!-- Скрипт подключён отдельным файлом в конце body: к его запуску все элементы уже есть на странице.
+         На сайте — сжатая версия, исходник с комментариями — js/script.js -->
+    <script src="js/script.min.js"></script>
+</body>
+
+</html>
