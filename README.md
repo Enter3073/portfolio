@@ -3,9 +3,9 @@
 Итоговый проект (Практика №12) по дисциплине «Вёрстка WEB-страниц», группа БПИ-24-РП2.
 Тип сайта — **Вариант 1, сайт-портфолио**.
 
-- Сайт (GitHub Pages): [ЗАПОЛНИТЬ: ссылка после публикации]
-- Репозиторий: [ЗАПОЛНИТЬ: ссылка на GitHub]
-- Макет Figma: FIGMA_LINK
+- Сайт (GitHub Pages): https://enter3073.github.io/portfolio/
+- Репозиторий: https://github.com/Enter3073/portfolio
+- Макет Figma: https://www.figma.com/design/gElXV1AiUs44WE7j1tRLuO
 
 ## Что на сайте
 
@@ -55,12 +55,7 @@ npx csso-cli css/style.css -o css/style.min.css
 - планшет — 600–1023 px: две колонки карточек;
 - десктоп — от 1024 px: три колонки карточек.
 
-## Что нужно заполнить
-
-После публикации — ссылки на сайт и репозиторий в начале этого файла.
-
 ## Публикация на GitHub Pages
 
-1. Создать пустой репозиторий на GitHub.
-2. `git remote add origin <ссылка>` и `git push -u origin main`.
-3. Settings → Pages → Branch: `main`, папка `/ (root)` → Save. Через минуту сайт откроется по HTTPS-ссылке.
+Репозиторий https://github.com/Enter3073/portfolio, ветка `main`, Settings → Pages → Branch: `main`, папка `/ (root)`.
+Сайт открывается по HTTPS: https://enter3073.github.io/portfolio/. Чтобы обновить сайт: `git push origin main`.
