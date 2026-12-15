@@ -241,6 +241,7 @@ contactForm.addEventListener("submit", function (event) { // вешаю обра
         // Успех: сообщение зелёное, форма очищается, кнопка снова выключена
         formStatus.textContent = "Спасибо! Сообщение отправлено."; // пишу текст об успехе
         formStatus.classList.add("is-success"); // добавляю класс, который красит сообщение в зелёный
+        addMessage(readMessage()); // беру данные из формы, добавляю карточку сообщения в список и сохраняю
         contactForm.reset(); // очищаю все поля формы
         submitButton.disabled = true; // снова выключаю кнопку «Отправить»
     } else { // иначе, то есть есть ошибки
@@ -249,3 +250,105 @@ contactForm.addEventListener("submit", function (event) { // вешаю обра
         formStatus.classList.add("is-error"); // добавляю класс, который красит сообщение в красный
     }
 });
+
+
+/* ---------- 5. ОТПРАВЛЕННЫЕ СООБЩЕНИЯ ----------
+   Сервера у сайта нет, поэтому сообщение я «отправляю» в список под формой
+   и сохраняю этот список в localStorage браузера, чтобы он не пропадал после перезагрузки. */
+
+const messagesList = document.querySelector("#messages"); // нахожу пустой список для сообщений
+const messagesTitle = document.querySelector("#messages-title"); // нахожу заголовок «Отправленные сообщения»
+const STORAGE_KEY = "portfolio-messages"; // имя, под которым список хранится в localStorage
+let messages = loadMessages(); // при загрузке страницы достаю сохранённые сообщения
+
+// Эта функция достаёт массив сообщений из localStorage
+function loadMessages() { // объявляю функцию чтения
+    try { // try нужен, потому что в некоторых браузерах localStorage может быть запрещён
+        const saved = localStorage.getItem(STORAGE_KEY); // беру сохранённую строку по ключу
+        if (saved) { // если что-то сохранено
+            return JSON.parse(saved); // превращаю строку обратно в массив и возвращаю
+        }
+    } catch (error) { // если чтение не получилось
+        // ничего не делаю, просто начну с пустого списка
+    }
+    return []; // если сохранений нет, возвращаю пустой массив
+}
+
+// Эта функция сохраняет массив сообщений в localStorage
+function saveMessages() { // объявляю функцию сохранения
+    try { // снова try на случай, если хранилище недоступно
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); // превращаю массив в строку и сохраняю по ключу
+    } catch (error) { // если сохранить не получилось
+        // список всё равно останется на странице до перезагрузки
+    }
+}
+
+// Эта функция собирает данные из полей формы в один объект
+function readMessage() { // объявляю функцию
+    const topic = contactForm.elements.topic; // беру выпадающий список темы
+    return { // возвращаю объект с данными сообщения
+        id: Date.now(), // номер сообщения — текущее время в миллисекундах, он у всех разный
+        name: contactForm.elements.name.value.trim(), // имя без пробелов по краям
+        email: contactForm.elements.email.value.trim(), // почта без пробелов по краям
+        topic: topic.options[topic.selectedIndex].textContent, // беру текст выбранной темы, а не value
+        text: contactForm.elements.message.value.trim() // текст сообщения без пробелов по краям
+    }; // конец объекта
+}
+
+// Эта функция создаёт карточку сообщения и возвращает её
+function createMessage(item) { // принимаю объект сообщения
+    const li = document.createElement("li"); // создаю пункт списка
+    li.className = "message"; // даю ему класс карточки сообщения
+    li.dataset.id = item.id; // запоминаю номер сообщения в data-id, чтобы потом удалить именно его
+
+    const body = document.createElement("div"); // создаю блок для текста
+    const meta = document.createElement("p"); // создаю абзац «имя, почта, тема»
+    meta.className = "message__meta"; // даю ему серый мелкий стиль
+    meta.textContent = item.name + ", " + item.email + " — " + item.topic; // пишу имя, почту и тему через textContent, чтобы чужой текст не стал HTML
+    const text = document.createElement("p"); // создаю абзац с самим сообщением
+    text.className = "message__text"; // даю ему класс текста
+    text.textContent = item.text; // пишу текст сообщения
+    body.append(meta, text); // кладу оба абзаца в блок текста
+
+    const button = document.createElement("button"); // создаю кнопку удаления
+    button.className = "card__delete"; // беру тот же стиль, что у кнопки удаления работ
+    button.type = "button"; // тип button, чтобы кнопка ничего не отправляла
+    button.textContent = "Удалить"; // надпись на кнопке
+
+    li.append(body, button); // кладу текст и кнопку в карточку
+    return li; // возвращаю готовую карточку
+}
+
+// Эта функция показывает заголовок, только когда в списке есть сообщения
+function updateMessagesTitle() { // объявляю функцию
+    messagesTitle.hidden = messages.length === 0; // если сообщений ноль, прячу заголовок, иначе показываю
+}
+
+// Эта функция добавляет новое сообщение: в массив, в localStorage и на страницу
+function addMessage(item) { // принимаю объект сообщения
+    messages.push(item); // добавляю сообщение в конец массива
+    saveMessages(); // сохраняю обновлённый массив
+    messagesList.append(createMessage(item)); // создаю карточку и добавляю её в конец списка
+    updateMessagesTitle(); // показываю заголовок, раз сообщение появилось
+}
+
+// Удаление сообщения: один обработчик на весь список (делегирование, как у карточек работ)
+messagesList.addEventListener("click", function (event) { // вешаю обработчик клика на список сообщений
+    const button = event.target.closest(".card__delete"); // ищу, была ли нажата кнопка «Удалить»
+    if (!button) { // если клик был не по кнопке
+        return; // выхожу и ничего не делаю
+    }
+    const li = button.closest(".message"); // нахожу карточку, в которой эта кнопка
+    messages = messages.filter(function (item) { // оставляю в массиве все сообщения, кроме удаляемого
+        return String(item.id) !== li.dataset.id; // сравниваю номера как строки, потому что data-id всегда строка
+    });
+    saveMessages(); // сохраняю массив без удалённого сообщения
+    li.remove(); // убираю карточку со страницы
+    updateMessagesTitle(); // если сообщений не осталось, прячу заголовок
+});
+
+// При загрузке страницы вывожу все сохранённые сообщения
+messages.forEach(function (item) { // перебираю сохранённые сообщения
+    messagesList.append(createMessage(item)); // для каждого создаю карточку и добавляю в список
+});
+updateMessagesTitle(); // показываю или прячу заголовок в зависимости от количества сообщений

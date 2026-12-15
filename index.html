@@ -481,6 +481,12 @@
                         <button class="btn" id="submit" type="submit" disabled>Отправить</button>
                     </div>
                 </form>
+
+                <!-- Список отправленных сообщений: сюда JS добавляет карточку после успешной отправки -->
+                <!-- Заголовок списка, JS прячет его атрибутом hidden, пока сообщений нет -->
+                <h3 class="messages__title" id="messages-title" hidden>Отправленные сообщения</h3>
+                <!-- Пустой список, карточки сообщений создаёт JS -->
+                <ul class="messages" id="messages"></ul>
             </div>
         </section>
     </main>
