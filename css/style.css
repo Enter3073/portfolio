@@ -1,755 +1,869 @@
 /* =========================================================
-   style.css — все стили сайта-портфолио.
-   Стиль — минималистичный, в духе сайта Vercel: белый фон,
-   чёрный текст и чёрные кнопки, тонкие серые рамки 1px.
-   Порядок: шрифт → переменные → общие правила → блоки
-   страницы сверху вниз → три брейкпоинта (@media) в конце.
+   style.css — тут все стили моего сайта-портфолио.
+   Стиль я выбрал минималистичный, как на сайте Vercel: белый фон,
+   чёрный текст и чёрные кнопки, тонкие серые рамки в 1px.
+   Порядок в файле такой: шрифт, переменные, общие правила, потом блоки
+   страницы сверху вниз, а в самом конце три брейкпоинта (@media).
    ========================================================= */
 
 /* ---------- 1. Шрифт ----------
-   Шрифт Geist лежит в папке assets/fonts (свои файлы, без внешних сервисов).
-   Два файла: кириллица и латиница. unicode-range говорит браузеру,
-   какой файл нужен для каких символов. font-display: swap —
-   пока шрифт грузится, текст виден системным шрифтом. */
+   Шрифт Geist лежит у меня в папке assets/fonts, то есть файлы свои,
+   внешние сервисы я не подключал. Файла два: кириллица и латиница.
+   unicode-range говорит браузеру, какой файл нужен для каких символов.
+   font-display: swap нужен, чтобы пока шрифт грузится, текст был виден
+   системным шрифтом. */
+/* Подключаю шрифт для кириллицы */
 @font-face {
-    font-family: "Geist";
-    src: url("../assets/fonts/geist-cyrillic.woff2") format("woff2");
-    font-weight: 400 600;
-    font-display: swap;
-    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    font-family: "Geist"; /* называю шрифт Geist, по этому имени буду его использовать */
+    src: url("../assets/fonts/geist-cyrillic.woff2") format("woff2"); /* указываю путь к файлу шрифта и его формат woff2 */
+    font-weight: 400 600; /* шрифт умеет толщины от 400 до 600 */
+    font-display: swap; /* пока шрифт грузится, показываю обычный */
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; /* этот файл берётся только для русских букв */
 }
 
+/* Подключаю тот же шрифт для латиницы */
 @font-face {
-    font-family: "Geist";
-    src: url("../assets/fonts/geist-latin.woff2") format("woff2");
-    font-weight: 400 600;
-    font-display: swap;
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+    font-family: "Geist"; /* то же имя Geist, чтобы браузер выбирал файл сам */
+    src: url("../assets/fonts/geist-latin.woff2") format("woff2"); /* путь к файлу с латинскими буквами */
+    font-weight: 400 600; /* те же толщины, что и у кириллицы */
+    font-display: swap; /* тоже показываю обычный шрифт, пока этот грузится */
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; /* этот файл берётся для латиницы, цифр и знаков */
 }
 
 /* ---------- 2. CSS-переменные (палитра и размеры) ----------
-   Объявлены в :root — доступны во всём файле через var(--имя).
+   Я объявил их в :root, поэтому они доступны во всём файле через var(--имя).
    Чтобы поменять цвет сайта, достаточно поменять одну строку здесь. */
+/* Тут в :root лежат все мои переменные */
 :root {
-    --bg: #fafafa;            /* фон страницы — почти белый */
-    --surface: #ffffff;       /* фон карточек, таблицы, формы, полей */
-    --text: #171717;          /* основной текст — почти чёрный */
-    --muted: #666666;         /* второстепенный текст — серый */
-    --line: #ebebeb;          /* тонкие рамки и разделители */
-    --line-strong: #d4d4d4;   /* рамка при наведении */
-    --soft: #f2f2f2;          /* светло-серый: выбранная строка, неактивная кнопка */
-    --accent: #171717;        /* акцент — чёрный (кнопки, активный фильтр) */
-    --accent-hover: #383838;  /* кнопка при наведении */
-    --ring: rgba(0, 0, 0, 0.15); /* «свечение» вокруг элемента в фокусе */
-    --error: #cb2a2f;         /* красный — ошибки и удаление */
-    --radius: 8px;            /* скругление карточек, таблицы, формы */
-    --radius-sm: 6px;         /* скругление кнопок и полей */
-    --gap: 16px;              /* отступ между карточками и полями */
-    --font: "Geist", Arial, sans-serif;
+    --bg: #fafafa; /* фон страницы, почти белый */
+    --surface: #ffffff; /* фон карточек, таблицы, формы и полей */
+    --text: #171717; /* основной текст, почти чёрный */
+    --muted: #666666; /* второстепенный текст, серый */
+    --line: #ebebeb; /* тонкие рамки и разделители */
+    --line-strong: #d4d4d4; /* рамка при наведении */
+    --soft: #f2f2f2; /* светло-серый для выбранной строки и неактивной кнопки */
+    --accent: #171717; /* главный цвет, чёрный (кнопки и активный фильтр) */
+    --accent-hover: #383838; /* цвет кнопки при наведении */
+    --ring: rgba(0, 0, 0, 0.15); /* мягкое свечение вокруг элемента в фокусе */
+    --error: #cb2a2f; /* красный для ошибок и удаления */
+    --radius: 8px; /* скругление карточек, таблицы и формы */
+    --radius-sm: 6px; /* скругление кнопок и полей */
+    --gap: 16px; /* расстояние между карточками и полями */
+    --font: "Geist", Arial, sans-serif; /* шрифт сайта, а если Geist не загрузится, то Arial */
 }
 
 /* ---------- 3. Общие правила ---------- */
 
-/* box-sizing: border-box — ширина элемента включает padding и рамку,
-   так размеры считать проще */
+/* box-sizing: border-box нужен, чтобы ширина элемента считалась вместе
+   с padding и рамкой, так мне проще считать размеры */
+/* Выбираю все элементы и их псевдоэлементы before и after */
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+    box-sizing: border-box; /* ширина теперь включает отступы и рамку */
 }
 
-/* Плавная прокрутка к разделам при клике по меню */
+/* Делаю плавную прокрутку к разделам, когда кликают по меню */
+/* Выбираю весь документ */
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: smooth; /* прокрутка идёт плавно, а не рывком */
 }
 
+/* Задаю общие настройки для всей страницы */
 body {
-    margin: 0;
-    font-family: var(--font);
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--text);
-    background-color: var(--bg);
+    margin: 0; /* убираю стандартный отступ вокруг страницы */
+    font-family: var(--font); /* беру шрифт из переменной */
+    font-size: 15px; /* размер основного текста 15 пикселей */
+    line-height: 1.5; /* высота строки в полтора раза больше шрифта, так читать легче */
+    color: var(--text); /* цвет текста из переменной */
+    background-color: var(--bg); /* цвет фона из переменной */
 }
 
 /* Картинки не вылезают за пределы родителя */
+/* Выбираю все картинки */
 img {
-    max-width: 100%;
-    height: auto;
-    display: block;
+    max-width: 100%; /* картинка не шире своего блока */
+    height: auto; /* высота считается сама, чтобы пропорции не ломались */
+    display: block; /* делаю картинку блоком, чтобы под ней не было лишнего пустого места */
 }
 
-/* Заголовки: полужирные, буквы чуть плотнее друг к другу (letter-spacing) */
+/* Заголовки делаю полужирными, межстрочный интервал поменьше */
+/* Выбираю первый заголовок */
 h1,
+/* второй заголовок */
 h2,
+/* и третий заголовок */
 h3 {
-    margin: 0;
-    font-weight: 600;
-    line-height: 1.2;
+    margin: 0; /* убираю у заголовков стандартные отступы */
+    font-weight: 600; /* толщина шрифта 600, то есть полужирный */
+    line-height: 1.2; /* высота строки 1.2, чтобы заголовок был плотнее */
 }
 
-/* Контейнер — ограничивает ширину контента и ставит его по центру */
+/* Контейнер ограничивает ширину контента и ставит его по центру */
+/* Выбираю класс container */
 .container {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 24px;
+    max-width: 1080px; /* ширина не больше 1080 пикселей */
+    margin: 0 auto; /* слева и справа auto, чтобы блок встал по центру */
+    padding: 0 24px; /* внутри слева и справа отступ 24 пикселя, чтобы текст не прилипал к краю */
 }
 
-/* Текст только для скринридеров: подпись полей, которые не видно глазами */
+/* Текст только для скринридеров: подписи полей, которых не видно глазами */
+/* Выбираю класс sr-only */
 .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    position: absolute; /* вынимаю элемент из потока, чтобы он не занимал места */
+    width: 1px; /* ширина 1 пиксель */
+    height: 1px; /* высота 1 пиксель */
+    overflow: hidden; /* всё, что не влезло, обрезаю */
+    clip-path: inset(50%); /* обрезаю элемент до пустоты, глазами его не видно */
+    white-space: nowrap; /* запрещаю перенос строки */
 }
 
 /* Видимая рамка фокуса с клавиатуры (Tab) для ссылок и кнопок */
+/* Выбираю ссылки */
 a:focus-visible,
+/* и кнопки, когда на них перешли с клавиатуры */
 button:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px var(--ring);
+    outline: none; /* убираю стандартную обводку браузера */
+    box-shadow: 0 0 0 4px var(--ring); /* вместо неё делаю свою серую рамку вокруг */
 }
 
 /* Секции страницы и их заголовки */
+/* Выбираю класс section */
 .section {
-    padding: 64px 0 0;
+    padding: 64px 0 0; /* отступ сверху 64 пикселя, снизу и по бокам нет */
 }
 
+/* Выбираю заголовок секции */
 .section__title {
-    margin-bottom: 24px;
-    font-size: 24px;
-    letter-spacing: -0.03em;
+    margin-bottom: 24px; /* отступ снизу 24 пикселя, чтобы заголовок не слипался с содержимым */
+    font-size: 24px; /* размер шрифта 24 пикселя */
+    letter-spacing: -0.03em; /* немного сближаю буквы, так заголовок выглядит аккуратнее */
 }
 
 /* ---------- 4. Кнопка .btn (чёрная, общая для форм) ---------- */
+/* Выбираю класс btn */
 .btn {
-    height: 40px;
-    padding: 0 16px;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    color: #ffffff;
-    background-color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    transition: background-color 0.15s;
+    height: 40px; /* высота кнопки 40 пикселей */
+    padding: 0 16px; /* сверху и снизу 0, слева и справа по 16 пикселей */
+    font: inherit; /* беру шрифт у родителя, у кнопок он по умолчанию свой */
+    font-size: 14px; /* размер шрифта 14 пикселей */
+    font-weight: 500; /* толщина шрифта 500 */
+    color: #ffffff; /* цвет текста белый */
+    background-color: var(--accent); /* фон чёрный, из переменной */
+    border: 1px solid var(--accent); /* рамка тонкая, того же цвета, что и фон */
+    border-radius: var(--radius-sm); /* скругляю углы */
+    cursor: pointer; /* над кнопкой курсор в виде руки */
+    transition: background-color 0.15s; /* цвет фона меняется плавно за 0.15 секунды */
 }
 
-/* hover — при наведении кнопка становится темно-серой */
+/* hover: когда навожу мышь, кнопка становится тёмно-серой */
+/* Выбираю кнопку при наведении */
 .btn:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--accent-hover); /* меняю фон на цвет для наведения */
 }
 
-/* active — в момент нажатия кнопка чисто чёрная */
+/* active: в момент нажатия кнопка чисто чёрная */
+/* Выбираю кнопку, пока её нажимают */
 .btn:active {
-    background-color: #000000;
+    background-color: #000000; /* ставлю чёрный цвет фона */
 }
 
-/* disabled — кнопка неактивна: светло-серая, курсор «запрещено» */
+/* disabled: кнопка неактивна, она светло-серая, а курсор «запрещено» */
+/* Выбираю выключенную кнопку */
 .btn:disabled {
-    color: #a8a8a8;
-    background-color: var(--soft);
-    border-color: var(--line);
-    cursor: not-allowed;
+    color: #a8a8a8; /* серый цвет текста */
+    background-color: var(--soft); /* светло-серый фон из переменной */
+    border-color: var(--line); /* рамка цвета разделителей */
+    cursor: not-allowed; /* курсор показывает, что нажимать нельзя */
 }
 
 /* ---------- 5. Поле ввода .field (input, select, textarea) ---------- */
+/* Выбираю класс field */
 .field {
-    width: 100%;
-    height: 40px;
-    padding: 0 12px;
-    font: inherit;
-    font-size: 14px;
-    color: var(--text);
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    transition: border-color 0.15s;
+    width: 100%; /* поле во всю ширину родителя */
+    height: 40px; /* высота поля 40 пикселей */
+    padding: 0 12px; /* слева и справа отступ 12 пикселей */
+    font: inherit; /* беру шрифт у родителя */
+    font-size: 14px; /* размер шрифта 14 пикселей */
+    color: var(--text); /* цвет текста из переменной */
+    background-color: var(--surface); /* белый фон поля */
+    border: 1px solid var(--line); /* тонкая серая рамка */
+    border-radius: var(--radius-sm); /* скругляю углы */
+    transition: border-color 0.15s; /* цвет рамки меняется плавно */
 }
 
+/* Выбираю подсказку внутри пустого поля */
 .field::placeholder {
-    color: #8f8f8f;
+    color: #8f8f8f; /* ставлю серый цвет подсказки */
 }
 
-/* hover — рамка чуть темнее */
+/* hover: при наведении рамка чуть темнее */
+/* Выбираю поле при наведении */
 .field:hover {
-    border-color: var(--line-strong);
+    border-color: var(--line-strong); /* беру цвет рамки потемнее */
 }
 
-/* focus — чёрная рамка и мягкое серое свечение вокруг */
+/* focus: когда поле выбрано, рамка чёрная и вокруг мягкое серое свечение */
+/* Выбираю поле в фокусе */
 .field:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    outline: none; /* убираю стандартную обводку браузера */
+    border-color: var(--accent); /* рамка чёрная */
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08); /* делаю мягкое свечение вокруг поля вместо обводки */
 }
 
-/* Поле с ошибкой — класс .is-invalid добавляет JS */
+/* Поле с ошибкой, класс is-invalid добавляет JS */
+/* Выбираю поле, у которого есть оба класса */
 .field.is-invalid {
-    border-color: var(--error);
+    border-color: var(--error); /* рамка красная */
 }
 
 /* Многострочное поле: выше обычного, тянется только по высоте */
+/* Выбираю класс field--area для textarea */
 .field--area {
-    height: auto;
-    min-height: 120px;
-    padding: 10px 12px;
-    resize: vertical;
+    height: auto; /* высота считается по содержимому, а не 40 пикселей */
+    min-height: 120px; /* но не меньше 120 пикселей */
+    padding: 10px 12px; /* отступы сверху и снизу 10 пикселей, по бокам 12 */
+    resize: vertical; /* пользователь может менять только высоту, ширину нет */
 }
 
 /* ---------- 6. Шапка ---------- */
 
-/* position: sticky — шапка «прилипает» к верху при прокрутке,
-   полупрозрачный фон + размытие того, что под ней */
+/* position: sticky нужен, чтобы шапка прилипала к верху при прокрутке.
+   Фон делаю полупрозрачным и размываю то, что под шапкой. */
+/* Выбираю класс header */
 .header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background-color: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    position: sticky; /* шапка прилипает при прокрутке */
+    top: 0; /* прилипает к самому верху окна */
+    z-index: 10; /* ставлю шапку поверх остального содержимого */
+    background-color: rgba(255, 255, 255, 0.8); /* белый фон, но прозрачный на 20 процентов */
+    backdrop-filter: blur(8px); /* размываю всё, что видно через шапку */
+    border-bottom: 1px solid var(--line); /* снизу тонкая серая линия */
 }
 
 /* Flexbox: логотип слева, меню справа */
+/* Выбираю внутренний блок шапки */
 .header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
+    display: flex; /* включаю flexbox, дети встанут в строку */
+    align-items: center; /* по высоте выравниваю по центру */
+    justify-content: space-between; /* логотип прижимаю влево, меню вправо */
+    height: 64px; /* высота шапки 64 пикселя */
 }
 
+/* Выбираю логотип */
 .logo {
-    font-weight: 600;
-    color: var(--text);
-    text-decoration: none;
+    font-weight: 600; /* полужирный шрифт */
+    color: var(--text); /* цвет текста из переменной */
+    text-decoration: none; /* убираю подчёркивание у ссылки */
 }
 
-/* Меню: убираем точки списка и ставим пункты в строку */
+/* Меню: убираю точки списка и ставлю пункты в строку */
+/* Выбираю список меню */
 .nav__list {
-    display: flex;
-    gap: 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    display: flex; /* включаю flexbox, пункты встанут в строку */
+    gap: 24px; /* расстояние между пунктами 24 пикселя */
+    margin: 0; /* убираю внешний отступ списка */
+    padding: 0; /* убираю внутренний отступ списка */
+    list-style: none; /* убираю точки у списка */
 }
 
+/* Выбираю ссылки меню */
 .nav__link {
-    font-size: 14px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.15s;
+    font-size: 14px; /* размер шрифта 14 пикселей */
+    color: var(--muted); /* серый цвет текста */
+    text-decoration: none; /* убираю подчёркивание */
+    transition: color 0.15s; /* цвет меняется плавно */
 }
 
 /* При наведении ссылка становится чёрной */
+/* Выбираю ссылку меню при наведении */
 .nav__link:hover {
-    color: var(--text);
+    color: var(--text); /* ставлю цвет основного текста */
 }
 
-/* При нажатии — подчёркивание */
+/* При нажатии появляется подчёркивание */
+/* Выбираю ссылку меню, пока на неё нажимают */
 .nav__link:active {
-    text-decoration: underline;
+    text-decoration: underline; /* добавляю подчёркивание */
 }
 
 /* ---------- 7. Раздел «Обо мне» ---------- */
 
 /* Flexbox: фото слева, текст справа, оба прижаты к верху */
+/* Выбираю внутренний блок раздела «Обо мне» */
 .about__inner {
-    display: flex;
-    align-items: flex-start;
-    gap: 32px;
+    display: flex; /* включаю flexbox */
+    align-items: flex-start; /* прижимаю детей к верху */
+    gap: 32px; /* расстояние между фото и текстом 32 пикселя */
 }
 
-/* Фото — круг 120 px с тонкой рамкой */
+/* Фото круглое, 120 пикселей, с тонкой рамкой */
+/* Выбираю блок с фото */
 .about__photo {
-    flex: 0 0 120px;
-    margin: 0;
-    text-align: center;
+    flex: 0 0 120px; /* ширина ровно 120 пикселей и не растягивается и не сжимается */
+    margin: 0; /* убираю стандартный отступ у figure */
+    text-align: center; /* подпись под фото по центру */
 }
 
+/* Выбираю саму картинку */
 .about__img {
-    width: 120px;
-    height: 120px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
+    width: 120px; /* ширина 120 пикселей */
+    height: 120px; /* высота 120 пикселей */
+    border: 1px solid var(--line); /* тонкая серая рамка */
+    border-radius: 50%; /* скругление 50 процентов делает картинку кругом */
 }
 
-.about__caption {
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--muted);
-}
-
+/* Выбираю блок с текстом */
 .about__text {
-    flex: 1;
-    max-width: 640px;
+    flex: 1; /* занимает всё оставшееся место */
+    max-width: 640px; /* но не шире 640 пикселей */
 }
 
+/* Выбираю главный заголовок страницы */
 .about__title {
-    margin-bottom: 16px;
-    font-size: 40px;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
+    margin-bottom: 16px; /* отступ снизу 16 пикселей */
+    font-size: 40px; /* крупный шрифт 40 пикселей */
+    line-height: 1.1; /* высота строки поменьше, чтобы заголовок был плотнее */
+    letter-spacing: -0.04em; /* сильнее сближаю буквы */
 }
 
-/* Список фактов о себе: строки «название — значение» с линией между ними */
+/* Список фактов о себе: строки «название и значение» с линией между ними */
+/* Выбираю список фактов */
 .facts {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    margin: 0; /* убираю внешний отступ */
+    padding: 0; /* убираю внутренний отступ */
+    list-style: none; /* убираю точки списка */
 }
 
+/* Выбираю один пункт списка фактов */
 .facts__item {
-    display: flex;
-    gap: 16px;
-    padding: 8px 0;
-    border-top: 1px solid var(--line);
-    font-size: 14px;
+    display: flex; /* включаю flexbox, название и значение встанут рядом */
+    gap: 16px; /* расстояние между ними 16 пикселей */
+    padding: 8px 0; /* отступ сверху и снизу 8 пикселей */
+    border-top: 1px solid var(--line); /* сверху тонкая линия между строками */
+    font-size: 14px; /* размер шрифта 14 пикселей */
 }
 
+/* Выбираю название факта */
 .facts__name {
-    flex: 0 0 150px;
-    color: var(--muted);
+    flex: 0 0 150px; /* ширина 150 пикселей, не растягивается и не сжимается */
+    color: var(--muted); /* серый цвет */
 }
 
 /* ---------- 8. Работы: фильтры и карточки ---------- */
+/* Выбираю блок с кнопками-фильтрами */
 .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
+    display: flex; /* включаю flexbox */
+    flex-wrap: wrap; /* если кнопки не влезают, переносятся на следующую строку */
+    gap: 8px; /* расстояние между кнопками 8 пикселей */
+    margin-bottom: 24px; /* отступ снизу 24 пикселя */
 }
 
-/* Кнопка-фильтр — «таблетка» высотой 32 px */
+/* Кнопка-фильтр похожа на «таблетку» высотой 32 пикселя */
+/* Выбираю кнопку-фильтр */
 .filter {
-    height: 32px;
-    padding: 0 14px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s;
+    height: 32px; /* высота 32 пикселя */
+    padding: 0 14px; /* слева и справа отступ 14 пикселей */
+    font: inherit; /* беру шрифт у родителя */
+    font-size: 13px; /* размер шрифта 13 пикселей */
+    font-weight: 500; /* толщина шрифта 500 */
+    color: var(--text); /* цвет текста из переменной */
+    background-color: var(--surface); /* белый фон */
+    border: 1px solid var(--line); /* тонкая серая рамка */
+    border-radius: 999px; /* сильное скругление, получаются круглые края */
+    cursor: pointer; /* курсор в виде руки */
+    transition: border-color 0.15s, background-color 0.15s; /* цвет рамки и фона меняются плавно */
 }
 
+/* Выбираю фильтр при наведении */
 .filter:hover {
-    border-color: var(--line-strong);
-    background-color: var(--bg);
+    border-color: var(--line-strong); /* рамка темнее */
+    background-color: var(--bg); /* фон чуть серее */
 }
 
+/* Выбираю фильтр, пока на него нажимают */
 .filter:active {
-    background-color: var(--soft);
+    background-color: var(--soft); /* светло-серый фон */
 }
 
-/* Выбранный фильтр — чёрный (класс .is-active ставит JS) */
+/* Выбранный фильтр делаю чёрным (класс is-active ставит JS) */
+/* Выбираю фильтр с классом is-active */
 .filter.is-active {
-    color: #ffffff;
-    background-color: var(--accent);
-    border-color: var(--accent);
+    color: #ffffff; /* белый текст */
+    background-color: var(--accent); /* чёрный фон */
+    border-color: var(--accent); /* чёрная рамка */
 }
 
-/* Grid-сетка карточек: число колонок задаётся в брейкпоинтах ниже */
+/* Grid-сетка карточек: число колонок задаю в брейкпоинтах ниже */
+/* Выбираю список карточек */
 .cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--gap);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    display: grid; /* включаю grid */
+    grid-template-columns: repeat(3, 1fr); /* три колонки одинаковой ширины */
+    gap: var(--gap); /* расстояние между карточками из переменной */
+    margin: 0; /* убираю внешний отступ */
+    padding: 0; /* убираю внутренний отступ */
+    list-style: none; /* убираю точки списка */
 }
 
-/* Карточка — flex-колонка, чтобы кнопка «Удалить» всегда стояла внизу */
+/* Карточка это flex-колонка, чтобы кнопка «Удалить» всегда была внизу */
+/* Выбираю карточку */
 .card {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition: box-shadow 0.15s, border-color 0.15s;
+    display: flex; /* включаю flexbox */
+    flex-direction: column; /* дети идут сверху вниз */
+    background-color: var(--surface); /* белый фон */
+    border: 1px solid var(--line); /* тонкая серая рамка */
+    border-radius: var(--radius); /* скругляю углы */
+    overflow: hidden; /* всё, что вылезает за скруглённые углы, обрезаю */
+    transition: box-shadow 0.15s, border-color 0.15s; /* тень и цвет рамки меняются плавно */
 }
 
-/* При наведении — рамка темнее и лёгкая тень */
+/* При наведении рамка темнее и появляется лёгкая тень */
+/* Выбираю карточку при наведении */
 .card:hover {
-    border-color: var(--line-strong);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-color: var(--line-strong); /* рамка темнее */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); /* добавляю лёгкую тень */
 }
 
-/* Класс .is-hidden ставит JS, когда карточка не подходит под фильтр */
+/* Класс is-hidden ставит JS, когда карточка не подходит под фильтр */
+/* Выбираю скрытую карточку */
 .card.is-hidden {
-    display: none;
+    display: none; /* убираю карточку со страницы совсем */
 }
 
+/* Выбираю картинку в карточке */
 .card__img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-bottom: 1px solid var(--line);
+    width: 100%; /* ширина по карточке */
+    aspect-ratio: 16 / 9; /* пропорции 16 к 9 */
+    object-fit: cover; /* картинка заполняет весь блок и обрезается по краям, а не растягивается */
+    border-bottom: 1px solid var(--line); /* снизу тонкая линия */
 }
 
+/* Выбираю блок с текстом карточки */
 .card__body {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-    padding: 16px 20px 20px;
+    display: flex; /* включаю flexbox */
+    flex-direction: column; /* дети идут сверху вниз */
+    flex-grow: 1; /* блок занимает всё свободное место карточки */
+    padding: 16px 20px 20px; /* отступы: сверху 16, по бокам 20, снизу 20 пикселей */
 }
 
+/* Выбираю заголовок карточки */
 .card__title {
-    margin-bottom: 4px;
-    font-size: 16px;
-    letter-spacing: -0.01em;
+    margin-bottom: 4px; /* отступ снизу 4 пикселя */
+    font-size: 16px; /* размер шрифта 16 пикселей */
+    letter-spacing: -0.01em; /* немного сближаю буквы */
 }
 
+/* Выбираю текст карточки */
 .card__text {
-    margin: 0 0 16px;
-    font-size: 14px;
-    color: var(--muted);
+    margin: 0 0 16px; /* отступ только снизу, 16 пикселей */
+    font-size: 14px; /* размер шрифта 14 пикселей */
+    color: var(--muted); /* серый цвет */
 }
 
-/* Кнопка «Удалить»: маленькая, красный текст.
+/* Кнопка «Удалить»: маленькая, с красным текстом.
    margin-top: auto прижимает её к низу карточки */
+/* Выбираю кнопку удаления */
 .card__delete {
-    align-self: flex-start;
-    height: 32px;
-    margin-top: auto;
-    padding: 0 12px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--error);
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
+    align-self: flex-start; /* кнопка не растягивается на всю ширину и встаёт слева */
+    height: 32px; /* высота 32 пикселя */
+    margin-top: auto; /* автоматический отступ сверху прижимает кнопку вниз */
+    padding: 0 12px; /* слева и справа отступ 12 пикселей */
+    font: inherit; /* беру шрифт у родителя */
+    font-size: 13px; /* размер шрифта 13 пикселей */
+    font-weight: 500; /* толщина шрифта 500 */
+    color: var(--error); /* красный цвет текста */
+    background-color: var(--surface); /* белый фон */
+    border: 1px solid var(--line); /* тонкая серая рамка */
+    border-radius: var(--radius-sm); /* скругляю углы */
+    cursor: pointer; /* курсор в виде руки */
 }
 
+/* Выбираю кнопку удаления при наведении */
 .card__delete:hover {
-    background-color: #fff0f0;
-    border-color: var(--error);
+    background-color: #fff0f0; /* фон светло-розовый */
+    border-color: var(--error); /* рамка красная */
 }
 
+/* Выбираю кнопку удаления, пока на неё нажимают */
 .card__delete:active {
-    background-color: #ffe0e0;
+    background-color: #ffe0e0; /* фон чуть темнее розового */
 }
 
+/* Выбираю сообщение «нет работ» */
 .cards__empty {
-    color: var(--muted);
+    color: var(--muted); /* серый цвет текста */
 }
 
-/* Форма «Добавить работу» — белый блок с рамкой */
+/* Форма «Добавить работу» это белый блок с рамкой */
+/* Выбираю форму добавления */
 .add-work {
-    margin-top: 24px;
-    padding: 20px;
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    margin-top: 24px; /* отступ сверху 24 пикселя */
+    padding: 20px; /* внутри отступ 20 пикселей со всех сторон */
+    background-color: var(--surface); /* белый фон */
+    border: 1px solid var(--line); /* тонкая серая рамка */
+    border-radius: var(--radius); /* скругляю углы */
 }
 
+/* Выбираю заголовок формы добавления */
 .add-work__title {
-    margin-bottom: 12px;
-    font-size: 16px;
+    margin-bottom: 12px; /* отступ снизу 12 пикселей */
+    font-size: 16px; /* размер шрифта 16 пикселей */
 }
 
-/* Поля и кнопка в одну строку через Flexbox */
+/* Поля и кнопка стоят в одну строку через Flexbox */
+/* Выбираю строку формы добавления */
 .add-work__row {
-    display: flex;
-    gap: 12px;
+    display: flex; /* включаю flexbox */
+    gap: 12px; /* расстояние между полями 12 пикселей */
 }
 
+/* Выбираю текстовое поле в этой строке */
 .add-work__row input.field {
-    flex: 2;
+    flex: 2; /* оно в два раза шире, чем список */
 }
 
+/* Выбираю выпадающий список в этой строке */
 .add-work__row select.field {
-    flex: 1;
+    flex: 1; /* у него обычная доля ширины */
 }
 
 /* ---------- 9. Таблица практик ---------- */
 
-/* Обёртка таблицы: белый фон, рамка, скругление.
-   overflow-x: auto — если таблица шире экрана, она прокручивается вбок внутри рамки */
+/* Обёртка таблицы: белый фон, рамка и скругление.
+   overflow-x: auto нужен, чтобы таблица шире экрана прокручивалась вбок внутри рамки */
+/* Выбираю обёртку таблицы */
 .table-wrap {
-    overflow-x: auto;
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    overflow-x: auto; /* если таблица не влезает, появляется прокрутка вбок */
+    background-color: var(--surface); /* белый фон */
+    border: 1px solid var(--line); /* тонкая серая рамка */
+    border-radius: var(--radius); /* скругляю углы */
 }
 
-/* border-collapse: collapse — соседние рамки ячеек сливаются в одну линию */
+/* border-collapse: collapse склеивает рамки соседних ячеек в одну линию */
+/* Выбираю таблицу */
 .table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
+    width: 100%; /* таблица на всю ширину */
+    border-collapse: collapse; /* склеиваю рамки ячеек */
+    font-size: 14px; /* размер шрифта 14 пикселей */
 }
 
+/* Выбираю заголовочные ячейки */
 .table th,
+/* и обычные ячейки */
 .table td {
-    padding: 12px 16px;
-    text-align: left;
-    border-bottom: 1px solid var(--line);
+    padding: 12px 16px; /* отступ сверху и снизу 12 пикселей, по бокам 16 */
+    text-align: left; /* текст прижимаю к левому краю */
+    border-bottom: 1px solid var(--line); /* снизу тонкая линия между строками */
 }
 
-/* Заголовки столбцов — мелкий серый текст на сером фоне */
+/* Заголовки столбцов: мелкий серый текст на сером фоне */
+/* Выбираю заголовочные ячейки таблицы */
 .table th {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--muted);
-    background-color: var(--bg);
+    font-size: 12px; /* мелкий шрифт 12 пикселей */
+    font-weight: 500; /* толщина шрифта 500 */
+    color: var(--muted); /* серый цвет */
+    background-color: var(--bg); /* фон цвета страницы */
 }
 
-/* У последней строки нижняя линия не нужна — есть рамка обёртки */
+/* У последней строки нижняя линия не нужна, потому что есть рамка обёртки */
+/* Выбираю ячейки последней строки в теле таблицы */
 .table tbody tr:last-child td {
-    border-bottom: none;
+    border-bottom: none; /* убираю нижнюю линию */
 }
 
-/* Ячейка с rowspan (номер практики на несколько строк) — линия справа,
+/* Ячейка с rowspan (номер практики на несколько строк) получает линию справа,
    чтобы было видно, к каким строкам она относится */
+/* Выбираю ячейки, у которых есть атрибут rowspan */
 .table td[rowspan] {
-    border-right: 1px solid var(--line);
+    border-right: 1px solid var(--line); /* добавляю тонкую линию справа */
 }
 
-/* Объединённая ячейка «Технологии» и столбцы HTML/CSS/JS — по центру */
+/* Объединённая ячейка «Технологии» и столбцы HTML, CSS, JS стоят по центру */
+/* Выбираю ячейки с атрибутом colspan */
 .table th[colspan],
+/* и ячейки заголовков во второй строке шапки */
 .table thead tr:last-child th,
+/* и ячейки с отметкой «да» или «—» */
 .table .table__mark {
-    text-align: center;
+    text-align: center; /* текст по центру */
 }
 
-/* hover — подсветка строки под курсором */
+/* hover: подсвечиваю строку под курсором */
+/* Выбираю строку в теле таблицы при наведении */
 .table tbody tr:hover {
-    background-color: var(--bg);
-    cursor: pointer;
+    background-color: var(--bg); /* фон цвета страницы */
+    cursor: pointer; /* курсор в виде руки, потому что строку можно нажать */
 }
 
-/* Строка, отмеченная кликом (класс .is-selected ставит JS):
+/* Строка, которую отметили кликом (класс is-selected ставит JS):
    серый фон и чёрная полоса слева */
+/* Выбираю выделенную строку */
 .table tbody tr.is-selected {
-    background-color: var(--soft);
-    box-shadow: inset 2px 0 0 var(--accent);
+    background-color: var(--soft); /* серый фон */
+    box-shadow: inset 2px 0 0 var(--accent); /* чёрная полоса слева шириной 2 пикселя внутри строки */
 }
 
 /* ---------- 10. Форма обратной связи ---------- */
 
-/* Форма — белая карточка. Grid: на десктопе поля в две колонки */
+/* Форма это белая карточка. Grid: на компьютере поля идут в две колонки */
+/* Выбираю форму обратной связи */
 .form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--gap) 24px;
-    padding: 24px 24px 0;
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
+    display: grid; /* включаю grid */
+    grid-template-columns: 1fr 1fr; /* две колонки одинаковой ширины */
+    gap: var(--gap) 24px; /* расстояние по высоте из переменной, по ширине 24 пикселя */
+    padding: 24px 24px 0; /* отступы: сверху и по бокам 24, снизу нет, там будет нижняя полоса */
+    background-color: var(--surface); /* белый фон */
+    border: 1px solid var(--line); /* тонкая серая рамка */
+    border-radius: var(--radius); /* скругляю углы */
+    overflow: hidden; /* всё лишнее обрезаю, чтобы нижняя полоса не вылезала за углы */
 }
 
 /* Широкие строки формы занимают обе колонки */
+/* Выбираю широкие блоки формы */
 .form__group--wide {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1; /* растягиваю блок от первой колонки до последней */
 }
 
+/* Выбираю блок поля формы */
 .form__group {
-    margin: 0;
+    margin: 0; /* убираю внешний отступ */
 }
 
 /* Подпись над полем */
+/* Выбираю подпись поля */
 .form__label {
-    display: block;
-    margin-bottom: 8px;
-    padding: 0;
-    font-size: 13px;
-    font-weight: 500;
+    display: block; /* делаю её блоком, чтобы она стояла над полем */
+    margin-bottom: 8px; /* отступ снизу 8 пикселей */
+    padding: 0; /* убираю внутренний отступ */
+    font-size: 13px; /* размер шрифта 13 пикселей */
+    font-weight: 500; /* толщина шрифта 500 */
 }
 
-/* У fieldset убираем стандартную рамку браузера */
+/* У fieldset убираю стандартную рамку браузера */
+/* Выбираю группу переключателей */
 .form__set {
-    border: none;
-    padding: 0;
+    border: none; /* убираю рамку */
+    padding: 0; /* убираю внутренний отступ */
 }
 
-/* Подпись radio/checkbox рядом с самим переключателем */
+/* Подпись у radio и checkbox стоит рядом с самим переключателем */
+/* Выбираю подпись переключателя */
 .choice {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-right: 24px;
-    font-size: 14px;
-    cursor: pointer;
+    display: inline-flex; /* делаю её строчным flex-блоком, чтобы стояла в строку */
+    align-items: center; /* выравниваю переключатель и текст по центру по высоте */
+    gap: 8px; /* расстояние между ними 8 пикселей */
+    margin-right: 24px; /* отступ справа 24 пикселя, чтобы подписи не слипались */
+    font-size: 14px; /* размер шрифта 14 пикселей */
+    cursor: pointer; /* курсор в виде руки */
 }
 
 /* accent-color красит галочки и кружки в чёрный цвет сайта */
+/* Выбираю переключатель внутри подписи */
 .choice input {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    accent-color: var(--accent);
+    width: 16px; /* ширина 16 пикселей */
+    height: 16px; /* высота 16 пикселей */
+    margin: 0; /* убираю стандартный отступ */
+    accent-color: var(--accent); /* крашу в цвет сайта */
 }
 
+/* Выбираю переключатель, на который перешли с клавиатуры */
 .choice input:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--accent); /* рисую чёрную обводку в 2 пикселя */
+    outline-offset: 2px; /* отодвигаю обводку на 2 пикселя, чтобы она не слипалась */
 }
 
-/* Текст ошибки под полем; пустой абзац не занимает места */
+/* Текст ошибки под полем, а пустой абзац не занимает места */
+/* Выбираю текст ошибки */
 .form__error {
-    margin: 6px 0 0;
-    font-size: 13px;
-    color: var(--error);
+    margin: 6px 0 0; /* отступ сверху 6 пикселей */
+    font-size: 13px; /* размер шрифта 13 пикселей */
+    color: var(--error); /* красный цвет */
 }
 
+/* Выбираю пустой текст ошибки */
 .form__error:empty {
-    display: none;
+    display: none; /* совсем убираю его со страницы */
 }
 
 /* Нижняя полоса формы: серый фон, сообщение слева, кнопка справа.
    Отрицательный margin растягивает полосу до краёв карточки */
+/* Выбираю нижнюю полосу формы */
 .form__footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 8px -24px 0;
-    padding: 12px 24px;
-    background-color: var(--bg);
-    border-top: 1px solid var(--line);
+    display: flex; /* включаю flexbox */
+    align-items: center; /* выравниваю по центру по высоте */
+    justify-content: space-between; /* сообщение прижимаю влево, а кнопку вправо */
+    gap: 16px; /* расстояние между ними 16 пикселей */
+    margin: 8px -24px 0; /* отрицательные отступы по бокам растягивают полосу до краёв карточки */
+    padding: 12px 24px; /* внутри отступы 12 и 24 пикселя */
+    background-color: var(--bg); /* фон цвета страницы */
+    border-top: 1px solid var(--line); /* сверху тонкая линия */
 }
 
+/* Выбираю итоговое сообщение */
 .form__status {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
+    margin: 0; /* убираю внешний отступ */
+    font-size: 13px; /* размер шрифта 13 пикселей */
+    color: var(--muted); /* серый цвет */
 }
 
-/* Цвет итогового сообщения: зелёный — успех, красный — ошибка */
+/* Цвет итогового сообщения: зелёный при успехе, красный при ошибке */
+/* Выбираю сообщение с классом is-success */
 .form__status.is-success {
-    color: #1a7f37;
+    color: #1a7f37; /* зелёный цвет */
 }
 
+/* Выбираю сообщение с классом is-error */
 .form__status.is-error {
-    color: var(--error);
+    color: var(--error); /* красный цвет */
 }
 
 /* ---------- 11. Подвал ---------- */
+/* Выбираю подвал */
 .footer {
-    margin-top: 64px;
-    padding: 32px 0;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-    color: var(--muted);
+    margin-top: 64px; /* отступ сверху 64 пикселя */
+    padding: 32px 0; /* внутри отступ сверху и снизу 32 пикселя */
+    border-top: 1px solid var(--line); /* сверху тонкая линия */
+    font-size: 13px; /* размер шрифта 13 пикселей */
+    color: var(--muted); /* серый цвет */
 }
 
+/* Выбираю абзац в подвале */
 .footer p {
-    margin: 0;
+    margin: 0; /* убираю внешний отступ */
 }
 
 /* =========================================================
    12. АДАПТИВ: три брейкпоинта
-   Базовые стили выше рассчитаны на широкий экран.
+   Обычные стили выше я писал для широкого экрана.
    ========================================================= */
 
-/* Брейкпоинт 1 — ДЕСКТОП (от 1024 px): карточки в 3 колонки */
+/* Брейкпоинт 1, ДЕСКТОП (от 1024 пикселей): карточки в 3 колонки */
+/* Применяю правила, только если экран шире 1023 пикселей */
 @media (min-width: 1024px) {
+    /* Выбираю список карточек */
     .cards {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, 1fr); /* три колонки одинаковой ширины */
     }
 }
 
-/* Брейкпоинт 2 — ПЛАНШЕТ (от 600 до 1023 px): 2 колонки карточек */
+/* Брейкпоинт 2, ПЛАНШЕТ (от 600 до 1023 пикселей): 2 колонки карточек */
+/* Применяю правила, только если ширина экрана от 600 до 1023 пикселей */
 @media (min-width: 600px) and (max-width: 1023px) {
+    /* Выбираю список карточек */
     .cards {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* две колонки одинаковой ширины */
     }
 
+    /* Выбираю главный заголовок */
     .about__title {
-        font-size: 36px;
+        font-size: 36px; /* делаю его поменьше, 36 пикселей */
     }
 }
 
-/* Брейкпоинт 3 — ТЕЛЕФОН (до 599 px): всё в одну колонку */
+/* Брейкпоинт 3, ТЕЛЕФОН (до 599 пикселей): всё в одну колонку */
+/* Применяю правила, только если экран не шире 599 пикселей */
 @media (max-width: 599px) {
+    /* Выбираю контейнер */
     .container {
-        padding: 0 16px;
+        padding: 0 16px; /* отступ по бокам 16 пикселей вместо 24 */
     }
 
+    /* Выбираю секцию */
     .section {
-        padding-top: 48px;
+        padding-top: 48px; /* отступ сверху 48 пикселей вместо 64 */
     }
 
     /* Шапка: логотип над меню */
+    /* Выбираю внутренний блок шапки */
     .header__inner {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 4px;
-        height: auto;
-        padding-top: 10px;
-        padding-bottom: 10px;
+        flex-direction: column; /* дети идут сверху вниз */
+        align-items: flex-start; /* прижимаю их к левому краю */
+        justify-content: center; /* по вертикали ставлю по центру */
+        gap: 4px; /* расстояние между логотипом и меню 4 пикселя */
+        height: auto; /* высота по содержимому */
+        padding-top: 10px; /* отступ сверху 10 пикселей */
+        padding-bottom: 10px; /* отступ снизу 10 пикселей */
     }
 
+    /* Выбираю список меню */
     .nav__list {
-        gap: 16px;
+        gap: 16px; /* расстояние между пунктами 16 пикселей */
     }
 
     /* Фото над текстом */
+    /* Выбираю внутренний блок «Обо мне» */
     .about__inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
+        flex-direction: column; /* дети идут сверху вниз */
+        align-items: flex-start; /* прижимаю их к левому краю */
+        gap: 16px; /* расстояние между ними 16 пикселей */
     }
 
+    /* Выбираю блок с фото */
     .about__photo {
-        flex-basis: auto;
+        flex-basis: auto; /* ширина по содержимому, а не фиксированные 120 пикселей */
     }
 
+    /* Выбираю картинку */
     .about__img {
-        width: 96px;
-        height: 96px;
+        width: 96px; /* ширина 96 пикселей */
+        height: 96px; /* высота 96 пикселей */
     }
 
+    /* Выбираю главный заголовок */
     .about__title {
-        font-size: 32px;
+        font-size: 32px; /* размер шрифта 32 пикселя */
     }
 
+    /* Выбираю название факта */
     .facts__name {
-        flex-basis: 130px;
+        flex-basis: 130px; /* ширина 130 пикселей вместо 150 */
     }
 
+    /* Выбираю список карточек */
     .cards {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* одна колонка */
     }
 
-    /* Форма добавления — поля друг под другом */
+    /* Выбираю картинки карточек: на телефоне делаю их ниже, чтобы карточка не занимала весь экран */
+    .card__img {
+        aspect-ratio: 2 / 1; /* пропорции 2 к 1 вместо 16 к 9 */
+    }
+
+    /* Форма добавления: поля друг под другом */
+    /* Выбираю строку формы добавления */
     .add-work__row {
-        flex-direction: column;
+        flex-direction: column; /* дети идут сверху вниз */
     }
 
-    /* Таблица компактнее: меньше отступы и шрифт, чтобы все столбцы помещались */
+    /* Таблица становится компактнее: меньше отступы и шрифт, чтобы все столбцы поместились */
+    /* Выбираю таблицу */
     .table {
-        font-size: 13px;
+        font-size: 13px; /* размер шрифта 13 пикселей */
     }
 
+    /* Выбираю заголовочные и обычные ячейки */
     .table th,
+    /* и обычные ячейки */
     .table td {
-        padding: 10px 6px;
+        padding: 10px 6px; /* отступ сверху и снизу 10 пикселей, по бокам 6 */
     }
 
+    /* Выбираю форму обратной связи */
     .form {
-        grid-template-columns: 1fr;
-        padding: 16px 16px 0;
+        grid-template-columns: 1fr; /* одна колонка */
+        padding: 16px 16px 0; /* отступы по бокам уменьшаю до 16 пикселей */
     }
 
+    /* Выбираю нижнюю полосу формы */
     .form__footer {
-        flex-direction: column-reverse;
-        align-items: stretch;
-        margin: 8px -16px 0;
-        padding: 12px 16px;
+        flex-direction: column-reverse; /* сообщение и кнопка идут сверху вниз, кнопка сверху */
+        align-items: stretch; /* растягиваю детей на всю ширину */
+        margin: 8px -16px 0; /* отрицательные отступы подгоняю под новые 16 пикселей */
+        padding: 12px 16px; /* внутри отступы 12 и 16 пикселей */
     }
 
+    /* Выбираю подпись переключателя */
     .choice {
-        display: flex;
-        margin: 0 0 8px;
+        display: flex; /* делаю её блоком, чтобы каждая стояла на своей строке */
+        margin: 0 0 8px; /* отступ только снизу, 8 пикселей */
     }
 }

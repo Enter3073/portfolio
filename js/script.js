@@ -1,251 +1,251 @@
 /* =========================================================
-   script.js — вся логика сайта-портфолио.
-   Сценарии:
+   script.js — тут вся моя логика для сайта-портфолио.
+   Что я тут сделал:
    1) фильтр карточек работ по категории (событие click);
-   2) добавление карточки (input, keydown, submit) и удаление (click) —
-      createElement, append, remove;
+   2) добавление карточки (input, keydown, submit) и удаление (click),
+      для этого я использовал createElement, append и remove;
    3) выделение строки таблицы по клику (click);
-   4) форма обратной связи: проверка полей (submit + preventDefault),
-      включение кнопки по галочке согласия (change).
-   Стили меняем только через classList (добавляем/убираем классы).
+   4) форма обратной связи: проверяю поля (submit и preventDefault),
+      а кнопку включаю по галочке согласия (change).
+   Внешний вид я меняю только через classList: добавляю и убираю классы.
    ========================================================= */
 
 /* ---------- 1. ФИЛЬТР КАРТОЧЕК ---------- */
 
-// Находим нужные элементы на странице
-const filterButtons = document.querySelectorAll(".filter"); // все кнопки-фильтры
-const cardsList = document.querySelector("#cards");          // список карточек (ul)
-const cardsEmpty = document.querySelector("#cards-empty");   // текст «нет работ»
+// Сначала нахожу на странице нужные мне элементы
+const filterButtons = document.querySelectorAll(".filter"); // беру все кнопки-фильтры сразу, получится список
+const cardsList = document.querySelector("#cards"); // нахожу список карточек (это ul), по id
+const cardsEmpty = document.querySelector("#cards-empty"); // нахожу текст «нет работ», он нужен для пустой категории
 
-// Текущий выбранный фильтр. Запоминаем, чтобы новые карточки тоже фильтровались
-let currentFilter = "all";
+// Тут храню выбранный фильтр, чтобы новые карточки тоже фильтровались
+let currentFilter = "all"; // в начале выбрано «все», поэтому показываю всё
 
-// Функция показывает только карточки выбранной категории
-function applyFilter() {
-    const cards = cardsList.querySelectorAll(".card"); // ищем заново: карточки могли добавить/удалить
-    let visibleCount = 0;                              // сколько карточек видно
+// Эта функция показывает только карточки выбранной категории
+function applyFilter() { // объявляю функцию applyFilter, вызывать её буду в нескольких местах
+    const cards = cardsList.querySelectorAll(".card"); // ищу карточки каждый раз заново, потому что их могли добавить или удалить
+    let visibleCount = 0; // тут считаю, сколько карточек осталось видно
 
-    cards.forEach(function (card) {
-        // data-category из HTML читается через card.dataset.category
-        if (currentFilter === "all" || card.dataset.category === currentFilter) {
-            card.classList.remove("is-hidden"); // подходит — показываем
-            visibleCount = visibleCount + 1;
-        } else {
-            card.classList.add("is-hidden");    // не подходит — прячем
+    cards.forEach(function (card) { // прохожу по каждой карточке по очереди
+        // Категорию карточки беру из data-category в HTML, в JS это card.dataset.category
+        if (currentFilter === "all" || card.dataset.category === currentFilter) { // показываю, если выбраны все или категория карточки совпала с фильтром
+            card.classList.remove("is-hidden"); // карточка подходит, поэтому убираю класс, который её прячет
+            visibleCount = visibleCount + 1; // прибавляю единицу к счётчику видимых карточек
+        } else { // иначе, то есть карточка не подходит
+            card.classList.add("is-hidden"); // добавляю класс, который прячет карточку
         }
     });
 
-    // Если ни одной карточки не видно — показываем сообщение
-    cardsEmpty.hidden = visibleCount > 0;
+    // Если ни одной карточки не видно, показываю сообщение
+    cardsEmpty.hidden = visibleCount > 0; // hidden равно true, когда видимых больше нуля, и сообщение скрыто
 }
 
-// Вешаем обработчик клика на каждую кнопку фильтра
-filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-        // Снимаем «активность» со всех кнопок и ставим на нажатую
-        filterButtons.forEach(function (btn) {
-            btn.classList.remove("is-active");
+// Вешаю обработчик клика на каждую кнопку фильтра
+filterButtons.forEach(function (button) { // перебираю все кнопки-фильтры
+    button.addEventListener("click", function () { // на текущую кнопку вешаю обработчик клика
+        // Сначала снимаю «активность» со всех кнопок, а потом ставлю её на нажатую
+        filterButtons.forEach(function (btn) { // снова перебираю все кнопки
+            btn.classList.remove("is-active"); // убираю у кнопки класс активной
         });
-        button.classList.add("is-active");
+        button.classList.add("is-active"); // ставлю класс активной только на ту кнопку, на которую нажали
 
-        currentFilter = button.dataset.filter; // запоминаем категорию
-        applyFilter();
+        currentFilter = button.dataset.filter; // запоминаю категорию из data-filter нажатой кнопки
+        applyFilter(); // вызываю фильтр, чтобы страница сразу обновилась
     });
 });
 
 /* ---------- 2. ДОБАВЛЕНИЕ И УДАЛЕНИЕ КАРТОЧЕК ---------- */
 
-const addForm = document.querySelector("#add-work");          // форма «Добавить работу»
-const workTitle = document.querySelector("#work-title");      // поле названия
-const workCategory = document.querySelector("#work-category"); // список категорий
-const workAddButton = document.querySelector("#work-add");    // кнопка «Добавить»
+const addForm = document.querySelector("#add-work"); // нахожу форму «Добавить работу»
+const workTitle = document.querySelector("#work-title"); // нахожу поле, куда вводят название
+const workCategory = document.querySelector("#work-category"); // нахожу выпадающий список категорий
+const workAddButton = document.querySelector("#work-add"); // нахожу кнопку «Добавить»
 
 // Кнопка «Добавить» включается, только когда в поле есть текст (событие input)
-workTitle.addEventListener("input", function () {
+workTitle.addEventListener("input", function () { // вешаю обработчик на ввод текста в поле названия
     // trim() убирает пробелы по краям, чтобы нельзя было добавить «пустую» работу
-    workAddButton.disabled = workTitle.value.trim() === "";
+    workAddButton.disabled = workTitle.value.trim() === ""; // кнопка выключена, если после обрезки пробелов поле пустое
 });
 
-// Событие keydown: клавиша Escape очищает поле названия
-workTitle.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-        workTitle.value = "";
-        workAddButton.disabled = true;
+// Событие keydown: если нажать Escape, поле названия очищается
+workTitle.addEventListener("keydown", function (event) { // вешаю обработчик на нажатие клавиши в поле названия
+    if (event.key === "Escape") { // проверяю, что нажали именно Escape
+        workTitle.value = ""; // очищаю поле
+        workAddButton.disabled = true; // выключаю кнопку, потому что поле теперь пустое
     }
 });
 
-// Создание новой карточки из названия и категории
-function createCard(title, category, categoryName) {
+// Тут создаю новую карточку из названия и категории
+function createCard(title, category, categoryName) { // функция принимает название, код категории и её название для подписи
     // createElement создаёт элемент, которого ещё нет на странице
-    const card = document.createElement("li");
-    card.classList.add("card");
-    card.dataset.category = category; // то же, что атрибут data-category
+    const card = document.createElement("li"); // создаю элемент li, это будет сама карточка
+    card.classList.add("card"); // добавляю ему класс card, чтобы работали мои стили
+    card.dataset.category = category; // записываю категорию в data-category, как в HTML у остальных карточек
 
-    const img = document.createElement("img");
-    img.classList.add("card__img");
-    img.src = "assets/images/work-new.webp";
-    img.alt = "Значок новой работы";
-    img.width = 640;
-    img.height = 400;
+    const img = document.createElement("img"); // создаю картинку
+    img.classList.add("card__img"); // даю картинке класс для стилей
+    img.src = "assets/images/work-new.webp"; // указываю путь к картинке для новой работы
+    img.alt = "Значок новой работы"; // пишу описание картинки для скринридера
+    img.width = 640; // задаю ширину картинки, чтобы страница не прыгала при загрузке
+    img.height = 400; // задаю высоту картинки по той же причине
 
-    const body = document.createElement("div");
-    body.classList.add("card__body");
+    const body = document.createElement("div"); // создаю div, в нём будет весь текст карточки
+    body.classList.add("card__body"); // даю ему класс card__body
 
-    const heading = document.createElement("h3");
-    heading.classList.add("card__title");
-    heading.textContent = title; // textContent вставляет текст безопасно, как обычный текст
+    const heading = document.createElement("h3"); // создаю заголовок третьего уровня
+    heading.classList.add("card__title"); // даю заголовку класс card__title
+    heading.textContent = title; // вставляю название через textContent, так оно попадает как обычный текст и теги не сработают
 
-    const text = document.createElement("p");
-    text.classList.add("card__text");
-    text.textContent = categoryName; // подпись — название категории, например «Дизайн»
+    const text = document.createElement("p"); // создаю абзац с подписью
+    text.classList.add("card__text"); // даю абзацу класс card__text
+    text.textContent = categoryName; // в подпись пишу название категории, например «Дизайн»
 
-    const deleteButton = document.createElement("button");
-    deleteButton.classList.add("card__delete");
-    deleteButton.type = "button";
-    deleteButton.textContent = "Удалить";
+    const deleteButton = document.createElement("button"); // создаю кнопку удаления
+    deleteButton.classList.add("card__delete"); // даю кнопке класс card__delete
+    deleteButton.type = "button"; // ставлю тип button, чтобы она не отправляла форму
+    deleteButton.textContent = "Удалить"; // пишу на кнопке слово «Удалить»
 
-    // append вкладывает элементы друг в друга: body ← заголовок, текст, кнопка
-    body.append(heading, text, deleteButton);
-    card.append(img, body);
-    return card;
+    // append вкладывает элементы друг в друга: в body кладу заголовок, текст и кнопку
+    body.append(heading, text, deleteButton); // собираю содержимое карточки в одном div
+    card.append(img, body); // в саму карточку кладу картинку и этот div
+    return card; // возвращаю готовую карточку туда, откуда вызвали функцию
 }
 
-// Отправка формы добавления (кнопка или Enter в поле)
-addForm.addEventListener("submit", function (event) {
-    event.preventDefault(); // страница не перезагружается
+// Тут обрабатываю отправку формы добавления (кнопка или Enter в поле)
+addForm.addEventListener("submit", function (event) { // вешаю обработчик на событие submit формы
+    event.preventDefault(); // отменяю обычную отправку, чтобы страница не перезагружалась
 
-    const title = workTitle.value.trim();
-    if (title === "") {
-        return; // пустое название не добавляем
+    const title = workTitle.value.trim(); // беру название и обрезаю пробелы по краям
+    if (title === "") { // проверяю, не пустое ли название
+        return; // выхожу из функции, пустое название я не добавляю
     }
 
-    // Текст выбранного пункта списка, например «Дизайн»
-    const categoryName = workCategory.options[workCategory.selectedIndex].textContent;
-    const newCard = createCard(title, workCategory.value, categoryName);
-    cardsList.append(newCard); // добавляем карточку в конец списка
+    // Беру текст выбранного пункта списка, например «Дизайн»
+    const categoryName = workCategory.options[workCategory.selectedIndex].textContent; // по номеру выбранного пункта достаю его текст
+    const newCard = createCard(title, workCategory.value, categoryName); // создаю карточку через свою функцию, код категории беру из value списка
+    cardsList.append(newCard); // добавляю карточку в конец списка
 
-    // Очищаем форму и снова выключаем кнопку
-    workTitle.value = "";
-    workAddButton.disabled = true;
-    applyFilter(); // новая карточка тоже подчиняется текущему фильтру
+    // Очищаю форму и снова выключаю кнопку
+    workTitle.value = ""; // очищаю поле названия
+    workAddButton.disabled = true; // выключаю кнопку «Добавить»
+    applyFilter(); // применяю фильтр, чтобы новая карточка подчинялась текущему выбору
 });
 
-// Удаление: один обработчик на весь список (делегирование событий).
-// Так кнопка «Удалить» работает и у карточек, добавленных позже.
-cardsList.addEventListener("click", function (event) {
-    // closest ищет ближайшую кнопку удаления от места клика
-    const deleteButton = event.target.closest(".card__delete");
-    if (deleteButton) {
-        deleteButton.closest(".card").remove(); // remove убирает карточку со страницы
-        applyFilter();                          // проверяем, не стал ли список пустым
+// Удаление: вешаю один обработчик на весь список (это делегирование событий).
+// Так кнопка «Удалить» работает и у тех карточек, которые я добавил позже.
+cardsList.addEventListener("click", function (event) { // вешаю обработчик клика на весь список карточек
+    // closest ищет ближайшую кнопку удаления от места, куда кликнули
+    const deleteButton = event.target.closest(".card__delete"); // ищу кнопку удаления, если кликнули не по ней, будет null
+    if (deleteButton) { // если нашёл кнопку, значит клик был по ней
+        deleteButton.closest(".card").remove(); // нахожу карточку этой кнопки и убираю её со страницы через remove
+        applyFilter(); // проверяю, не стал ли список пустым
     }
 });
 
 /* ---------- 3. ТАБЛИЦА: ВЫДЕЛЕНИЕ СТРОКИ ПО КЛИКУ ---------- */
 
-// Все строки с данными (tr внутри tbody)
-const tableRows = document.querySelectorAll("#practice-table tbody tr");
+// Беру все строки с данными (tr внутри tbody), шапку не трогаю
+const tableRows = document.querySelectorAll("#practice-table tbody tr"); // нахожу строки по селектору, получается список
 
 // Клик по строке включает и выключает её выделение.
-// toggle сам решает: если класса нет — добавит, если есть — уберёт
-tableRows.forEach(function (row) {
-    row.addEventListener("click", function () {
-        row.classList.toggle("is-selected");
+// toggle сам решает: если класса нет, он добавит его, а если есть, уберёт
+tableRows.forEach(function (row) { // перебираю все строки таблицы
+    row.addEventListener("click", function () { // на каждую строку вешаю обработчик клика
+        row.classList.toggle("is-selected"); // переключаю класс выделения у этой строки
     });
 });
 
 /* ---------- 4. ФОРМА ОБРАТНОЙ СВЯЗИ ---------- */
 
-const contactForm = document.querySelector("#contact-form");
-const agree = document.querySelector("#agree");           // галочка согласия
-const submitButton = document.querySelector("#submit");   // кнопка «Отправить»
-const formStatus = document.querySelector("#form-status"); // итоговое сообщение
+const contactForm = document.querySelector("#contact-form"); // нахожу форму обратной связи
+const agree = document.querySelector("#agree"); // нахожу галочку согласия
+const submitButton = document.querySelector("#submit"); // нахожу кнопку «Отправить»
+const formStatus = document.querySelector("#form-status"); // нахожу абзац для итогового сообщения
 
-// Пока нет согласия — кнопка «Отправить» выключена (disabled)
-agree.addEventListener("change", function () {
-    submitButton.disabled = !agree.checked;
+// Пока нет согласия, кнопка «Отправить» выключена (disabled)
+agree.addEventListener("change", function () { // вешаю обработчик на изменение галочки
+    submitButton.disabled = !agree.checked; // кнопка выключена, когда галочка не стоит
 });
 
-// Показывает ошибку у поля: красная рамка + текст под полем
-function setError(field, message) {
-    const errorText = document.querySelector("#" + field.id + "-error");
-    if (message) {
-        field.classList.add("is-invalid");
-    } else {
-        field.classList.remove("is-invalid");
+// Эта функция показывает ошибку у поля: красная рамка и текст под полем
+function setError(field, message) { // принимаю поле и текст ошибки
+    const errorText = document.querySelector("#" + field.id + "-error"); // нахожу абзац для ошибки по id поля плюс «-error»
+    if (message) { // если текст ошибки есть
+        field.classList.add("is-invalid"); // добавляю полю красную рамку через класс
+    } else { // иначе, то есть ошибки нет
+        field.classList.remove("is-invalid"); // убираю красную рамку
     }
-    errorText.textContent = message; // пустая строка — ошибки нет
+    errorText.textContent = message; // пишу текст ошибки под полем, пустая строка значит ошибки нет
 }
 
-// Проверяет все поля. Возвращает true, если ошибок нет
-function validateForm() {
-    const name = contactForm.elements.name;
-    const email = contactForm.elements.email;
-    const age = contactForm.elements.age;
-    const topic = contactForm.elements.topic;
-    const message = contactForm.elements.message;
-    let isValid = true;
+// Эта функция проверяет все поля и возвращает true, если ошибок нет
+function validateForm() { // объявляю функцию проверки всей формы
+    const name = contactForm.elements.name; // беру поле имени из формы
+    const email = contactForm.elements.email; // беру поле почты
+    const age = contactForm.elements.age; // беру поле возраста
+    const topic = contactForm.elements.topic; // беру выпадающий список темы
+    const message = contactForm.elements.message; // беру поле сообщения
+    let isValid = true; // сначала считаю, что всё верно, а при первой ошибке поменяю на false
 
     // Имя: не короче 2 символов
-    if (name.value.trim().length < 2) {
-        setError(name, "Введите имя (не короче 2 букв).");
-        isValid = false;
-    } else {
-        setError(name, "");
+    if (name.value.trim().length < 2) { // смотрю длину имени без пробелов по краям
+        setError(name, "Введите имя (не короче 2 букв)."); // показываю ошибку у поля имени
+        isValid = false; // запоминаю, что форма неверная
+    } else { // иначе, то есть имя нормальное
+        setError(name, ""); // убираю ошибку, если она осталась с прошлого раза
     }
 
-    // Почта: проверка формата регулярным выражением «текст@текст.текст»
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email.value.trim())) {
-        setError(email, "Введите почту в формате name@mail.ru.");
-        isValid = false;
-    } else {
-        setError(email, "");
+    // Почта: проверяю формат регулярным выражением «текст@текст.текст»
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // записываю шаблон: без пробелов и @, потом @, потом точка и ещё текст
+    if (!emailPattern.test(email.value.trim())) { // если почта не подходит под шаблон
+        setError(email, "Введите почту в формате name@mail.ru."); // показываю ошибку у поля почты
+        isValid = false; // запоминаю, что форма неверная
+    } else { // иначе, то есть почта нормальная
+        setError(email, ""); // убираю ошибку у почты
     }
 
-    // Возраст: число в пределах min и max из HTML
-    const ageNumber = Number(age.value);
-    if (age.value === "" || ageNumber < Number(age.min) || ageNumber > Number(age.max)) {
-        setError(age, "Укажите возраст от " + age.min + " до " + age.max + ".");
-        isValid = false;
-    } else {
-        setError(age, "");
+    // Возраст: число в пределах min и max, которые я задал в HTML
+    const ageNumber = Number(age.value); // превращаю введённый текст в число
+    if (age.value === "" || ageNumber < Number(age.min) || ageNumber > Number(age.max)) { // ошибка, если поле пустое, число меньше минимума или больше максимума
+        setError(age, "Укажите возраст от " + age.min + " до " + age.max + "."); // в ошибку подставляю границы прямо из атрибутов min и max
+        isValid = false; // запоминаю, что форма неверная
+    } else { // иначе, то есть возраст нормальный
+        setError(age, ""); // убираю ошибку у возраста
     }
 
     // Тема: должен быть выбран пункт (у первого пункта value пустой)
-    if (topic.value === "") {
-        setError(topic, "Выберите тему.");
-        isValid = false;
-    } else {
-        setError(topic, "");
+    if (topic.value === "") { // если value пустой, значит выбран первый пункт «Выберите тему»
+        setError(topic, "Выберите тему."); // показываю ошибку у списка темы
+        isValid = false; // запоминаю, что форма неверная
+    } else { // иначе, то есть тема выбрана
+        setError(topic, ""); // убираю ошибку у темы
     }
 
     // Сообщение: не короче 10 символов
-    if (message.value.trim().length < 10) {
-        setError(message, "Напишите сообщение (от 10 символов).");
-        isValid = false;
-    } else {
-        setError(message, "");
+    if (message.value.trim().length < 10) { // смотрю длину сообщения без пробелов по краям
+        setError(message, "Напишите сообщение (от 10 символов)."); // показываю ошибку у поля сообщения
+        isValid = false; // запоминаю, что форма неверная
+    } else { // иначе, то есть сообщение нормальное
+        setError(message, ""); // убираю ошибку у сообщения
     }
 
-    return isValid;
+    return isValid; // возвращаю итог: true, если ошибок не было, и false, если были
 }
 
-// Событие submit: проверяем форму вместо обычной отправки
-contactForm.addEventListener("submit", function (event) {
-    event.preventDefault(); // без этого страница перезагрузится
+// Событие submit: проверяю форму вместо обычной отправки
+contactForm.addEventListener("submit", function (event) { // вешаю обработчик на отправку формы обратной связи
+    event.preventDefault(); // без этой строки страница бы перезагрузилась
 
-    formStatus.classList.remove("is-success", "is-error");
+    formStatus.classList.remove("is-success", "is-error"); // убираю старые классы итогового сообщения, чтобы цвета не наложились
 
-    if (validateForm()) {
-        // Успех: сообщение зелёным, форма очищается, кнопка снова выключена
-        formStatus.textContent = "Спасибо! Сообщение отправлено.";
-        formStatus.classList.add("is-success");
-        contactForm.reset();
-        submitButton.disabled = true;
-    } else {
-        // Ошибка: сообщение красным, у неверных полей видны подсказки
-        formStatus.textContent = "Проверьте поля, отмеченные красным.";
-        formStatus.classList.add("is-error");
+    if (validateForm()) { // запускаю проверку и смотрю, всё ли верно
+        // Успех: сообщение зелёное, форма очищается, кнопка снова выключена
+        formStatus.textContent = "Спасибо! Сообщение отправлено."; // пишу текст об успехе
+        formStatus.classList.add("is-success"); // добавляю класс, который красит сообщение в зелёный
+        contactForm.reset(); // очищаю все поля формы
+        submitButton.disabled = true; // снова выключаю кнопку «Отправить»
+    } else { // иначе, то есть есть ошибки
+        // Ошибка: сообщение красное, а у неверных полей видны подсказки
+        formStatus.textContent = "Проверьте поля, отмеченные красным."; // пишу текст, что нужно проверить поля
+        formStatus.classList.add("is-error"); // добавляю класс, который красит сообщение в красный
     }
 });
