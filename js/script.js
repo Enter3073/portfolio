@@ -2,10 +2,9 @@
    script.js — вся логика сайта-портфолио.
    Сценарии:
    1) фильтр карточек работ по категории (событие click);
-   2) добавление карточки (submit) и удаление (click) —
+   2) добавление карточки (input, keydown, submit) и удаление (click) —
       createElement, append, remove;
-   3) таблица: живой поиск (input), очистка по Esc (keydown),
-      выделение строки по клику (click);
+   3) выделение строки таблицы по клику (click);
    4) форма обратной связи: проверка полей (submit + preventDefault),
       включение кнопки по галочке согласия (change).
    Стили меняем только через classList (добавляем/убираем классы).
@@ -67,6 +66,14 @@ workTitle.addEventListener("input", function () {
     workAddButton.disabled = workTitle.value.trim() === "";
 });
 
+// Событие keydown: клавиша Escape очищает поле названия
+workTitle.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        workTitle.value = "";
+        workAddButton.disabled = true;
+    }
+});
+
 // Создание новой карточки из названия и категории
 function createCard(title, category, categoryName) {
     // createElement создаёт элемент, которого ещё нет на странице
@@ -84,25 +91,21 @@ function createCard(title, category, categoryName) {
     const body = document.createElement("div");
     body.classList.add("card__body");
 
-    const tag = document.createElement("p");
-    tag.classList.add("card__tag");
-    tag.textContent = categoryName; // textContent вставляет текст безопасно, как обычный текст
-
     const heading = document.createElement("h3");
     heading.classList.add("card__title");
-    heading.textContent = title;
+    heading.textContent = title; // textContent вставляет текст безопасно, как обычный текст
 
     const text = document.createElement("p");
     text.classList.add("card__text");
-    text.textContent = "Новая работа, добавлена вручную.";
+    text.textContent = categoryName; // подпись — название категории, например «Дизайн»
 
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("card__delete");
     deleteButton.type = "button";
     deleteButton.textContent = "Удалить";
 
-    // append вкладывает элементы друг в друга: body ← тег, заголовок, текст, кнопка
-    body.append(tag, heading, text, deleteButton);
+    // append вкладывает элементы друг в друга: body ← заголовок, текст, кнопка
+    body.append(heading, text, deleteButton);
     card.append(img, body);
     return card;
 }
@@ -138,42 +141,13 @@ cardsList.addEventListener("click", function (event) {
     }
 });
 
-/* ---------- 3. ТАБЛИЦА: ПОИСК И ВЫДЕЛЕНИЕ СТРОКИ ---------- */
+/* ---------- 3. ТАБЛИЦА: ВЫДЕЛЕНИЕ СТРОКИ ПО КЛИКУ ---------- */
 
-const tableSearch = document.querySelector("#table-search");
+// Все строки с данными (tr внутри tbody)
 const tableRows = document.querySelectorAll("#practice-table tbody tr");
-const tableEmpty = document.querySelector("#table-empty");
 
-// Показываем только строки, в тексте которых есть введённое слово
-function filterTable() {
-    const query = tableSearch.value.trim().toLowerCase(); // toLowerCase — поиск без учёта регистра
-    let found = 0;
-
-    tableRows.forEach(function (row) {
-        const rowText = row.textContent.toLowerCase();
-        if (rowText.includes(query)) {
-            row.classList.remove("is-hidden");
-            found = found + 1;
-        } else {
-            row.classList.add("is-hidden");
-        }
-    });
-
-    tableEmpty.hidden = found > 0;
-}
-
-// Событие input срабатывает на каждый введённый символ — «живой» поиск
-tableSearch.addEventListener("input", filterTable);
-
-// Событие keydown: клавиша Escape очищает поиск
-tableSearch.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-        tableSearch.value = "";
-        filterTable();
-    }
-});
-
-// Клик по строке включает и выключает её выделение (toggle)
+// Клик по строке включает и выключает её выделение.
+// toggle сам решает: если класса нет — добавит, если есть — уберёт
 tableRows.forEach(function (row) {
     row.addEventListener("click", function () {
         row.classList.toggle("is-selected");

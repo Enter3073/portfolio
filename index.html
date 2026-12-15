@@ -24,7 +24,7 @@
     <link rel="icon" href="assets/images/favicon.png" type="image/png">
 
     <!-- Заранее загружаем шрифт, чтобы текст быстрее показался нужным шрифтом -->
-    <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/geist-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Подключаем внешний файл стилей. На сайте — сжатая (минифицированная) версия, исходник с комментариями — css/style.css -->
     <link rel="stylesheet" href="css/style.min.css">
@@ -55,10 +55,15 @@
         <!-- ----- Раздел 1. Обо мне ----- -->
         <section class="section about" id="about">
             <div class="container about__inner">
+                <!-- Фото: figure + figcaption. alt описывает, что на картинке -->
+                <figure class="about__photo">
+                    <img class="about__img" src="assets/images/photo.webp" alt="Фото Марка Литвина" width="120" height="120">
+                    <figcaption class="about__caption">[ЗАПОЛНИТЬ: фото]</figcaption>
+                </figure>
+
                 <div class="about__text">
                     <!-- h1 — главный заголовок, на странице он один -->
                     <h1 class="about__title">Литвин Марк Борисович</h1>
-                    <p class="about__lead">Студент, учусь вёрстке веб-страниц. Здесь собраны мои работы по курсу.</p>
 
                     <!-- Личные данные — список «название: значение» -->
                     <ul class="facts">
@@ -70,11 +75,6 @@
                     </ul>
                 </div>
 
-                <!-- Фото: figure + figcaption. alt описывает, что на картинке -->
-                <figure class="about__photo">
-                    <img class="about__img" src="assets/images/photo.webp" alt="Фото Марка Литвина" width="480" height="480">
-                    <figcaption class="about__caption">[ЗАПОЛНИТЬ: фото]</figcaption>
-                </figure>
             </div>
         </section>
 
@@ -98,7 +98,6 @@
                         <!-- loading="lazy" — картинка грузится, только когда до неё докрутили -->
                         <img class="card__img" src="assets/images/work-check.webp" alt="Схема чека кофейни в виде таблицы" width="640" height="400" loading="lazy">
                         <div class="card__body">
-                            <p class="card__tag">Вёрстка</p>
                             <h3 class="card__title">Чек кофейни</h3>
                             <p class="card__text">Таблица с thead, tbody, tfoot и итогом через colspan.</p>
                             <button class="card__delete" type="button">Удалить</button>
@@ -107,7 +106,6 @@
                     <li class="card" data-category="layout">
                         <img class="card__img" src="assets/images/work-schedule.webp" alt="Схема таблицы расписания с объединённой ячейкой" width="640" height="400" loading="lazy">
                         <div class="card__body">
-                            <p class="card__tag">Вёрстка</p>
                             <h3 class="card__title">Расписание занятий</h3>
                             <p class="card__text">Таблица с объединёнными ячейками colspan и rowspan.</p>
                             <button class="card__delete" type="button">Удалить</button>
@@ -116,7 +114,6 @@
                     <li class="card" data-category="layout">
                         <img class="card__img" src="assets/images/work-adaptive.webp" alt="Одна страница на компьютере, планшете и телефоне" width="640" height="400" loading="lazy">
                         <div class="card__body">
-                            <p class="card__tag">Вёрстка</p>
                             <h3 class="card__title">Адаптивная страница</h3>
                             <p class="card__text">Три вида страницы для компьютера, планшета и телефона.</p>
                             <button class="card__delete" type="button">Удалить</button>
@@ -125,7 +122,6 @@
                     <li class="card" data-category="framework">
                         <img class="card__img" src="assets/images/work-shop.webp" alt="Схема страницы магазина с тремя карточками товаров" width="640" height="400" loading="lazy">
                         <div class="card__body">
-                            <p class="card__tag">Фреймворки</p>
                             <h3 class="card__title">Магазин на Bootstrap</h3>
                             <p class="card__text">Меню, главный блок и сетка товаров на классах Bootstrap.</p>
                             <button class="card__delete" type="button">Удалить</button>
@@ -134,7 +130,6 @@
                     <li class="card" data-category="framework">
                         <img class="card__img" src="assets/images/work-profile.webp" alt="Схема профиля разработчика с полосками навыков" width="640" height="400" loading="lazy">
                         <div class="card__body">
-                            <p class="card__tag">Фреймворки</p>
                             <h3 class="card__title">Профиль на Tailwind</h3>
                             <p class="card__text">Карточка разработчика на утилитарных классах Tailwind CSS.</p>
                             <button class="card__delete" type="button">Удалить</button>
@@ -143,7 +138,6 @@
                     <li class="card" data-category="design">
                         <img class="card__img" src="assets/images/work-figma.webp" alt="Карточка товара, выделенная рамкой в редакторе" width="640" height="400" loading="lazy">
                         <div class="card__body">
-                            <p class="card__tag">Дизайн</p>
                             <h3 class="card__title">Карточка в Figma</h3>
                             <p class="card__text">Макет карточки товара в Figma и вёрстка по нему.</p>
                             <button class="card__delete" type="button">Удалить</button>
@@ -152,7 +146,6 @@
                     <li class="card" data-category="design">
                         <img class="card__img" src="assets/images/work-tilda.webp" alt="Карточка товара в блочном редакторе" width="640" height="400" loading="lazy">
                         <div class="card__body">
-                            <p class="card__tag">Дизайн</p>
                             <h3 class="card__title">Карточка в Tilda</h3>
                             <p class="card__text">Карточка товара в Zero Block и её копия на HTML и CSS.</p>
                             <button class="card__delete" type="button">Удалить</button>
@@ -161,7 +154,6 @@
                     <li class="card" data-category="js">
                         <img class="card__img" src="assets/images/work-site.webp" alt="Окно браузера со схемой этого сайта" width="640" height="400" loading="lazy">
                         <div class="card__body">
-                            <p class="card__tag">JavaScript</p>
                             <h3 class="card__title">Этот сайт</h3>
                             <p class="card__text">Итоговый проект: фильтр, карточки, таблица и форма на JS.</p>
                             <button class="card__delete" type="button">Удалить</button>
@@ -198,23 +190,17 @@
         <section class="section practices" id="practices">
             <div class="container">
                 <h2 class="section__title">Практики курса</h2>
-                <p class="section__hint">Нажмите на строку, чтобы отметить её. Esc очищает поиск.</p>
 
-                <!-- Поле живого поиска по таблице (событие input) -->
-                <label class="sr-only" for="table-search">Поиск по таблице</label>
-                <input class="field table-search" id="table-search" type="search" placeholder="Поиск: Figma, таблица, Bootstrap…">
-
-                <!-- Обёртка даёт горизонтальную прокрутку таблицы на узком экране -->
+                <!-- Обёртка таблицы: рамка со скруглением; если таблица не помещается в экран,
+                     она прокручивается вбок внутри обёртки (overflow-x: auto в CSS) -->
                 <div class="table-wrap">
                     <table class="table" id="practice-table">
-                        <!-- caption — подпись (название) таблицы -->
-                        <caption class="table__caption">Работы по практикам и технологии в них</caption>
                         <!-- thead — шапка в две строки:
                              rowspan="2" растягивает ячейку на две строки вниз,
                              colspan="3" растягивает «Технологии» на три столбца вправо -->
                         <thead>
                             <tr>
-                                <th rowspan="2" scope="col">№</th>
+                                <th rowspan="2" scope="col">Практика</th>
                                 <th rowspan="2" scope="col">Работа</th>
                                 <th colspan="3" scope="colgroup">Технологии</th>
                                 <th rowspan="2" scope="col">Инструмент</th>
@@ -225,21 +211,23 @@
                                 <th scope="col">JS</th>
                             </tr>
                         </thead>
-                        <!-- tbody — строки с данными (9 строк, 6 столбцов) -->
+                        <!-- tbody — строки с данными (9 строк).
+                             В практиках 4 и 6 было несколько работ, поэтому номер практики
+                             объединён на несколько строк через rowspan (2 и 3 строки).
+                             В следующих строках этой ячейки уже нет — её место занято сверху. -->
                         <tbody>
-                            <tr><td>4</td><td>Чек кофейни</td><td>да</td><td>да</td><td>—</td><td>VS Code</td></tr>
-                            <tr><td>4</td><td>Расписание занятий</td><td>да</td><td>да</td><td>—</td><td>VS Code</td></tr>
-                            <tr><td>5</td><td>Адаптивная страница</td><td>да</td><td>да</td><td>—</td><td>DevTools</td></tr>
-                            <tr><td>6</td><td>Интернет-магазин</td><td>да</td><td>да</td><td>—</td><td>Bootstrap</td></tr>
-                            <tr><td>6</td><td>Профиль разработчика</td><td>да</td><td>да</td><td>—</td><td>Tailwind CSS</td></tr>
-                            <tr><td>6</td><td>Сравнение технологий</td><td>да</td><td>да</td><td>—</td><td>VS Code</td></tr>
-                            <tr><td>7</td><td>Карточка товара</td><td>да</td><td>да</td><td>—</td><td>Figma</td></tr>
-                            <tr><td>8</td><td>Карточка товара</td><td>да</td><td>да</td><td>—</td><td>Tilda</td></tr>
-                            <tr><td>12</td><td>Сайт-портфолио</td><td>да</td><td>да</td><td>да</td><td>Figma, Git</td></tr>
+                            <tr><td rowspan="2">4</td><td>Чек кофейни</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">—</td><td>VS Code</td></tr>
+                            <tr><td>Расписание занятий</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">—</td><td>VS Code</td></tr>
+                            <tr><td>5</td><td>Адаптивная страница</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">—</td><td>DevTools</td></tr>
+                            <tr><td rowspan="3">6</td><td>Интернет-магазин</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">—</td><td>Bootstrap</td></tr>
+                            <tr><td>Профиль разработчика</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">—</td><td>Tailwind CSS</td></tr>
+                            <tr><td>Сравнение технологий</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">—</td><td>VS Code</td></tr>
+                            <tr><td>7</td><td>Карточка товара</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">—</td><td>Figma</td></tr>
+                            <tr><td>8</td><td>Карточка товара</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">—</td><td>Tilda</td></tr>
+                            <tr><td>12</td><td>Сайт-портфолио</td><td class="table__mark">да</td><td class="table__mark">да</td><td class="table__mark">да</td><td>Figma, Git</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="table-empty" id="table-empty" hidden>Ничего не найдено.</p>
             </div>
         </section>
 
@@ -300,11 +288,12 @@
                         <label class="choice"><input type="checkbox" name="copy" checked> Прислать копию сообщения</label>
                     </div>
 
-                    <!-- Кнопка неактивна (disabled), пока не отмечено согласие -->
-                    <div class="form__group form__group--wide">
-                        <button class="btn" id="submit" type="submit" disabled>Отправить</button>
+                    <!-- Нижняя полоса формы: слева итоговое сообщение, справа кнопка -->
+                    <div class="form__footer form__group--wide">
                         <!-- Сюда JS выводит итог: ошибку или успех -->
                         <p class="form__status" id="form-status"></p>
+                        <!-- Кнопка неактивна (disabled), пока не отмечено согласие -->
+                        <button class="btn" id="submit" type="submit" disabled>Отправить</button>
                     </div>
                 </form>
             </div>
@@ -314,8 +303,7 @@
     <!-- ========== ПОДВАЛ ========== -->
     <footer class="footer">
         <div class="container footer__inner">
-            <p>© 2026 Марк Литвин, БПИ-24-РП2</p>
-            <a class="footer__link" href="#about">Наверх</a>
+            <p>© 2026 Литвин Марк, БПИ-24-РП2</p>
         </div>
     </footer>
 

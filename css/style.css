@@ -1,26 +1,28 @@
 /* =========================================================
    style.css — все стили сайта-портфолио.
+   Стиль — минималистичный, в духе сайта Vercel: белый фон,
+   чёрный текст и чёрные кнопки, тонкие серые рамки 1px.
    Порядок: шрифт → переменные → общие правила → блоки
    страницы сверху вниз → три брейкпоинта (@media) в конце.
    ========================================================= */
 
 /* ---------- 1. Шрифт ----------
-   Шрифт Manrope лежит в папке assets/fonts (свои файлы, без внешних сервисов).
+   Шрифт Geist лежит в папке assets/fonts (свои файлы, без внешних сервисов).
    Два файла: кириллица и латиница. unicode-range говорит браузеру,
    какой файл нужен для каких символов. font-display: swap —
    пока шрифт грузится, текст виден системным шрифтом. */
 @font-face {
-    font-family: "Manrope";
-    src: url("../assets/fonts/manrope-cyrillic.woff2") format("woff2");
-    font-weight: 400 700;
+    font-family: "Geist";
+    src: url("../assets/fonts/geist-cyrillic.woff2") format("woff2");
+    font-weight: 400 600;
     font-display: swap;
     unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-    font-family: "Manrope";
-    src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
-    font-weight: 400 700;
+    font-family: "Geist";
+    src: url("../assets/fonts/geist-latin.woff2") format("woff2");
+    font-weight: 400 600;
     font-display: swap;
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
 }
@@ -29,19 +31,21 @@
    Объявлены в :root — доступны во всём файле через var(--имя).
    Чтобы поменять цвет сайта, достаточно поменять одну строку здесь. */
 :root {
-    --bg: #f6f7f6;            /* фон страницы — почти белый */
-    --surface: #ffffff;       /* фон карточек, таблицы, формы */
-    --text: #1f2a26;          /* основной текст — тёмный */
-    --muted: #5b6964;         /* второстепенный текст — серый */
-    --line: #dce3e0;          /* рамки и разделители */
-    --accent: #2f6f5e;        /* акцентный цвет — спокойный зелёный */
-    --accent-dark: #245747;   /* акцент при наведении и нажатии */
-    --accent-soft: #e6f0ec;   /* светлый акцент — подсветка строк и тегов */
-    --error: #b42318;         /* цвет ошибок формы */
-    --radius: 12px;           /* скругление карточек и блоков */
-    --radius-sm: 8px;         /* скругление кнопок и полей */
-    --gap: 24px;              /* стандартный отступ между элементами */
-    --font: "Manrope", Arial, sans-serif;
+    --bg: #fafafa;            /* фон страницы — почти белый */
+    --surface: #ffffff;       /* фон карточек, таблицы, формы, полей */
+    --text: #171717;          /* основной текст — почти чёрный */
+    --muted: #666666;         /* второстепенный текст — серый */
+    --line: #ebebeb;          /* тонкие рамки и разделители */
+    --line-strong: #d4d4d4;   /* рамка при наведении */
+    --soft: #f2f2f2;          /* светло-серый: выбранная строка, неактивная кнопка */
+    --accent: #171717;        /* акцент — чёрный (кнопки, активный фильтр) */
+    --accent-hover: #383838;  /* кнопка при наведении */
+    --ring: rgba(0, 0, 0, 0.15); /* «свечение» вокруг элемента в фокусе */
+    --error: #cb2a2f;         /* красный — ошибки и удаление */
+    --radius: 8px;            /* скругление карточек, таблицы, формы */
+    --radius-sm: 6px;         /* скругление кнопок и полей */
+    --gap: 16px;              /* отступ между карточками и полями */
+    --font: "Geist", Arial, sans-serif;
 }
 
 /* ---------- 3. Общие правила ---------- */
@@ -62,8 +66,8 @@ html {
 body {
     margin: 0;
     font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.5;
     color: var(--text);
     background-color: var(--bg);
 }
@@ -75,18 +79,20 @@ img {
     display: block;
 }
 
+/* Заголовки: полужирные, буквы чуть плотнее друг к другу (letter-spacing) */
 h1,
 h2,
 h3 {
-    line-height: 1.2;
     margin: 0;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 /* Контейнер — ограничивает ширину контента и ставит его по центру */
 .container {
-    max-width: 1120px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 24px;
 }
 
 /* Текст только для скринридеров: подпись полей, которые не видно глазами */
@@ -99,80 +105,85 @@ h3 {
     white-space: nowrap;
 }
 
-/* Общая видимая рамка фокуса с клавиатуры (Tab) для ссылок и кнопок */
+/* Видимая рамка фокуса с клавиатуры (Tab) для ссылок и кнопок */
 a:focus-visible,
 button:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 2px;
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
 }
 
 /* Секции страницы и их заголовки */
 .section {
-    padding: 56px 0;
+    padding: 64px 0 0;
 }
 
 .section__title {
-    font-size: 28px;
     margin-bottom: 24px;
+    font-size: 24px;
+    letter-spacing: -0.03em;
 }
 
-.section__hint {
-    margin: -12px 0 16px;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* ---------- 4. Кнопка .btn (общая для всех форм) ---------- */
+/* ---------- 4. Кнопка .btn (чёрная, общая для форм) ---------- */
 .btn {
-    padding: 12px 24px;
+    height: 40px;
+    padding: 0 16px;
     font: inherit;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 500;
     color: #ffffff;
     background-color: var(--accent);
-    border: none;
+    border: 1px solid var(--accent);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.15s;
 }
 
-/* hover — при наведении мыши кнопка темнеет */
+/* hover — при наведении кнопка становится темно-серой */
 .btn:hover {
-    background-color: var(--accent-dark);
+    background-color: var(--accent-hover);
 }
 
-/* active — в момент нажатия кнопка чуть «вдавливается» */
+/* active — в момент нажатия кнопка чисто чёрная */
 .btn:active {
-    transform: translateY(1px);
+    background-color: #000000;
 }
 
-/* disabled — кнопка неактивна: серая, курсор «запрещено» */
+/* disabled — кнопка неактивна: светло-серая, курсор «запрещено» */
 .btn:disabled {
-    color: var(--muted);
-    background-color: var(--line);
+    color: #a8a8a8;
+    background-color: var(--soft);
+    border-color: var(--line);
     cursor: not-allowed;
-    transform: none;
 }
 
 /* ---------- 5. Поле ввода .field (input, select, textarea) ---------- */
 .field {
     width: 100%;
-    padding: 11px 14px;
+    height: 40px;
+    padding: 0 12px;
     font: inherit;
+    font-size: 14px;
     color: var(--text);
     background-color: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
+    transition: border-color 0.15s;
 }
 
+.field::placeholder {
+    color: #8f8f8f;
+}
+
+/* hover — рамка чуть темнее */
 .field:hover {
-    border-color: var(--muted);
+    border-color: var(--line-strong);
 }
 
-/* focus — видимая зелёная рамка, когда поле в фокусе */
+/* focus — чёрная рамка и мягкое серое свечение вокруг */
 .field:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
 }
 
 /* Поле с ошибкой — класс .is-invalid добавляет JS */
@@ -180,13 +191,24 @@ button:focus-visible {
     border-color: var(--error);
 }
 
+/* Многострочное поле: выше обычного, тянется только по высоте */
 .field--area {
+    height: auto;
+    min-height: 120px;
+    padding: 10px 12px;
     resize: vertical;
 }
 
 /* ---------- 6. Шапка ---------- */
+
+/* position: sticky — шапка «прилипает» к верху при прокрутке,
+   полупрозрачный фон + размытие того, что под ней */
 .header {
-    background-color: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
 }
 
@@ -195,18 +217,13 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 64px;
+    height: 64px;
 }
 
 .logo {
-    font-weight: 700;
-    font-size: 18px;
+    font-weight: 600;
     color: var(--text);
     text-decoration: none;
-}
-
-.logo:hover {
-    color: var(--accent);
 }
 
 /* Меню: убираем точки списка и ставим пункты в строку */
@@ -219,42 +236,64 @@ button:focus-visible {
 }
 
 .nav__link {
+    font-size: 14px;
     color: var(--muted);
     text-decoration: none;
+    transition: color 0.15s;
 }
 
-/* При наведении ссылка становится акцентной и подчёркивается */
+/* При наведении ссылка становится чёрной */
 .nav__link:hover {
-    color: var(--accent);
-    text-decoration: underline;
+    color: var(--text);
 }
 
+/* При нажатии — подчёркивание */
 .nav__link:active {
-    color: var(--accent-dark);
+    text-decoration: underline;
 }
 
 /* ---------- 7. Раздел «Обо мне» ---------- */
 
-/* Grid: две колонки — текст и фото */
+/* Flexbox: фото слева, текст справа, оба прижаты к верху */
 .about__inner {
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 48px;
-    align-items: center;
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
 }
 
-.about__title {
-    font-size: 44px;
-    margin-bottom: 16px;
+/* Фото — круг 120 px с тонкой рамкой */
+.about__photo {
+    flex: 0 0 120px;
+    margin: 0;
+    text-align: center;
 }
 
-.about__lead {
-    margin: 0 0 24px;
-    font-size: 18px;
+.about__img {
+    width: 120px;
+    height: 120px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+
+.about__caption {
+    margin-top: 8px;
+    font-size: 12px;
     color: var(--muted);
 }
 
-/* Список фактов о себе: строки с тонкой линией между ними */
+.about__text {
+    flex: 1;
+    max-width: 640px;
+}
+
+.about__title {
+    margin-bottom: 16px;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+/* Список фактов о себе: строки «название — значение» с линией между ними */
 .facts {
     margin: 0;
     padding: 0;
@@ -264,28 +303,14 @@ button:focus-visible {
 .facts__item {
     display: flex;
     gap: 16px;
-    padding: 10px 0;
+    padding: 8px 0;
     border-top: 1px solid var(--line);
+    font-size: 14px;
 }
 
 .facts__name {
-    flex: 0 0 170px;
+    flex: 0 0 150px;
     color: var(--muted);
-}
-
-.about__photo {
-    margin: 0;
-}
-
-.about__img {
-    border-radius: var(--radius);
-}
-
-.about__caption {
-    margin-top: 8px;
-    font-size: 14px;
-    color: var(--muted);
-    text-align: center;
 }
 
 /* ---------- 8. Работы: фильтры и карточки ---------- */
@@ -296,27 +321,31 @@ button:focus-visible {
     margin-bottom: 24px;
 }
 
+/* Кнопка-фильтр — «таблетка» высотой 32 px */
 .filter {
-    padding: 8px 16px;
+    height: 32px;
+    padding: 0 14px;
     font: inherit;
-    font-size: 15px;
+    font-size: 13px;
+    font-weight: 500;
     color: var(--text);
     background-color: var(--surface);
     border: 1px solid var(--line);
     border-radius: 999px;
     cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
 }
 
 .filter:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--line-strong);
+    background-color: var(--bg);
 }
 
 .filter:active {
-    background-color: var(--accent-soft);
+    background-color: var(--soft);
 }
 
-/* Выбранный фильтр — класс .is-active ставит JS */
+/* Выбранный фильтр — чёрный (класс .is-active ставит JS) */
 .filter.is-active {
     color: #ffffff;
     background-color: var(--accent);
@@ -341,12 +370,13 @@ button:focus-visible {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: box-shadow 0.2s;
+    transition: box-shadow 0.15s, border-color 0.15s;
 }
 
-/* При наведении у карточки появляется мягкая тень */
+/* При наведении — рамка темнее и лёгкая тень */
 .card:hover {
-    box-shadow: 0 6px 20px rgba(31, 42, 38, 0.08);
+    border-color: var(--line-strong);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 /* Класс .is-hidden ставит JS, когда карточка не подходит под фильтр */
@@ -356,7 +386,7 @@ button:focus-visible {
 
 .card__img {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     border-bottom: 1px solid var(--line);
 }
@@ -368,54 +398,51 @@ button:focus-visible {
     padding: 16px 20px 20px;
 }
 
-.card__tag {
-    margin: 0 0 6px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-}
-
 .card__title {
-    font-size: 19px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+    font-size: 16px;
+    letter-spacing: -0.01em;
 }
 
 .card__text {
     margin: 0 0 16px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-/* margin-top: auto прижимает кнопку к низу карточки */
-.card__delete {
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 6px 12px;
-    font: inherit;
     font-size: 14px;
     color: var(--muted);
-    background: none;
+}
+
+/* Кнопка «Удалить»: маленькая, красный текст.
+   margin-top: auto прижимает её к низу карточки */
+.card__delete {
+    align-self: flex-start;
+    height: 32px;
+    margin-top: auto;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--error);
+    background-color: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     cursor: pointer;
 }
 
 .card__delete:hover {
-    color: var(--error);
+    background-color: #fff0f0;
     border-color: var(--error);
 }
 
 .card__delete:active {
-    background-color: #fbeeed;
+    background-color: #ffe0e0;
 }
 
 .cards__empty {
     color: var(--muted);
 }
 
-/* Форма «Добавить работу» */
+/* Форма «Добавить работу» — белый блок с рамкой */
 .add-work {
-    margin-top: 32px;
+    margin-top: 24px;
     padding: 20px;
     background-color: var(--surface);
     border: 1px solid var(--line);
@@ -423,8 +450,8 @@ button:focus-visible {
 }
 
 .add-work__title {
-    font-size: 18px;
     margin-bottom: 12px;
+    font-size: 16px;
 }
 
 /* Поля и кнопка в одну строку через Flexbox */
@@ -433,7 +460,7 @@ button:focus-visible {
     gap: 12px;
 }
 
-.add-work__row .field:first-of-type {
+.add-work__row input.field {
     flex: 2;
 }
 
@@ -442,12 +469,9 @@ button:focus-visible {
 }
 
 /* ---------- 9. Таблица практик ---------- */
-.table-search {
-    max-width: 360px;
-    margin-bottom: 16px;
-}
 
-/* overflow-x: auto — если таблица шире экрана, она прокручивается внутри рамки */
+/* Обёртка таблицы: белый фон, рамка, скругление.
+   overflow-x: auto — если таблица шире экрана, она прокручивается вбок внутри рамки */
 .table-wrap {
     overflow-x: auto;
     background-color: var(--surface);
@@ -455,37 +479,43 @@ button:focus-visible {
     border-radius: var(--radius);
 }
 
+/* border-collapse: collapse — соседние рамки ячеек сливаются в одну линию */
 .table {
     width: 100%;
-    min-width: 560px;
     border-collapse: collapse;
-}
-
-.table__caption {
-    padding: 14px 16px;
-    text-align: left;
-    font-weight: 600;
+    font-size: 14px;
 }
 
 .table th,
 .table td {
-    padding: 10px 16px;
+    padding: 12px 16px;
     text-align: left;
-    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 }
 
-/* Заголовки столбцов — на светло-зелёном фоне */
+/* Заголовки столбцов — мелкий серый текст на сером фоне */
 .table th {
-    font-size: 14px;
-    background-color: var(--accent-soft);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background-color: var(--bg);
 }
 
-/* Объединённая ячейка «Технологии» и её подзаголовки — по центру */
+/* У последней строки нижняя линия не нужна — есть рамка обёртки */
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Ячейка с rowspan (номер практики на несколько строк) — линия справа,
+   чтобы было видно, к каким строкам она относится */
+.table td[rowspan] {
+    border-right: 1px solid var(--line);
+}
+
+/* Объединённая ячейка «Технологии» и столбцы HTML/CSS/JS — по центру */
 .table th[colspan],
 .table thead tr:last-child th,
-.table td:nth-child(3),
-.table td:nth-child(4),
-.table td:nth-child(5) {
+.table .table__mark {
     text-align: center;
 }
 
@@ -495,33 +525,25 @@ button:focus-visible {
     cursor: pointer;
 }
 
-/* Строка, отмеченная кликом (класс .is-selected ставит JS) */
+/* Строка, отмеченная кликом (класс .is-selected ставит JS):
+   серый фон и чёрная полоса слева */
 .table tbody tr.is-selected {
-    background-color: var(--accent-soft);
-    font-weight: 600;
-}
-
-/* Строка, не подходящая под поиск */
-.table tbody tr.is-hidden {
-    display: none;
-}
-
-.table-empty {
-    color: var(--muted);
+    background-color: var(--soft);
+    box-shadow: inset 2px 0 0 var(--accent);
 }
 
 /* ---------- 10. Форма обратной связи ---------- */
 
-/* Grid: на десктопе поля в две колонки */
+/* Форма — белая карточка. Grid: на десктопе поля в две колонки */
 .form {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px var(--gap);
-    max-width: 760px;
-    padding: 24px;
+    gap: var(--gap) 24px;
+    padding: 24px 24px 0;
     background-color: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    overflow: hidden;
 }
 
 /* Широкие строки формы занимают обе колонки */
@@ -533,12 +555,13 @@ button:focus-visible {
     margin: 0;
 }
 
+/* Подпись над полем */
 .form__label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     padding: 0;
-    font-weight: 600;
-    font-size: 15px;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 /* У fieldset убираем стандартную рамку браузера */
@@ -553,26 +576,27 @@ button:focus-visible {
     align-items: center;
     gap: 8px;
     margin-right: 24px;
+    font-size: 14px;
     cursor: pointer;
 }
 
-/* accent-color красит галочки и кружки в цвет сайта */
+/* accent-color красит галочки и кружки в чёрный цвет сайта */
 .choice input {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     margin: 0;
     accent-color: var(--accent);
 }
 
 .choice input:focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
 /* Текст ошибки под полем; пустой абзац не занимает места */
 .form__error {
-    margin: 4px 0 0;
-    font-size: 14px;
+    margin: 6px 0 0;
+    font-size: 13px;
     color: var(--error);
 }
 
@@ -580,18 +604,28 @@ button:focus-visible {
     display: none;
 }
 
-.form__status {
-    margin: 12px 0 0;
-    font-weight: 600;
+/* Нижняя полоса формы: серый фон, сообщение слева, кнопка справа.
+   Отрицательный margin растягивает полосу до краёв карточки */
+.form__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 8px -24px 0;
+    padding: 12px 24px;
+    background-color: var(--bg);
+    border-top: 1px solid var(--line);
 }
 
-.form__status:empty {
-    display: none;
+.form__status {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
 }
 
 /* Цвет итогового сообщения: зелёный — успех, красный — ошибка */
 .form__status.is-success {
-    color: var(--accent);
+    color: #1a7f37;
 }
 
 .form__status.is-error {
@@ -600,29 +634,15 @@ button:focus-visible {
 
 /* ---------- 11. Подвал ---------- */
 .footer {
-    padding: 24px 0;
-    background-color: var(--surface);
+    margin-top: 64px;
+    padding: 32px 0;
     border-top: 1px solid var(--line);
+    font-size: 13px;
     color: var(--muted);
-    font-size: 14px;
 }
 
-.footer__inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.footer__inner p {
+.footer p {
     margin: 0;
-}
-
-.footer__link {
-    color: var(--accent);
-}
-
-.footer__link:hover {
-    color: var(--accent-dark);
 }
 
 /* =========================================================
@@ -630,26 +650,17 @@ button:focus-visible {
    Базовые стили выше рассчитаны на широкий экран.
    ========================================================= */
 
-/* Брейкпоинт 1 — ДЕСКТОП (от 1024 px): карточки в 3 колонки, крупный заголовок */
+/* Брейкпоинт 1 — ДЕСКТОП (от 1024 px): карточки в 3 колонки */
 @media (min-width: 1024px) {
     .cards {
         grid-template-columns: repeat(3, 1fr);
     }
-
-    .section {
-        padding: 72px 0;
-    }
 }
 
-/* Брейкпоинт 2 — ПЛАНШЕТ (от 600 до 1023 px): 2 колонки карточек, фото меньше */
+/* Брейкпоинт 2 — ПЛАНШЕТ (от 600 до 1023 px): 2 колонки карточек */
 @media (min-width: 600px) and (max-width: 1023px) {
     .cards {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .about__inner {
-        grid-template-columns: 1fr 240px;
-        gap: 32px;
     }
 
     .about__title {
@@ -659,77 +670,86 @@ button:focus-visible {
 
 /* Брейкпоинт 3 — ТЕЛЕФОН (до 599 px): всё в одну колонку */
 @media (max-width: 599px) {
-    .section {
-        padding: 40px 0;
+    .container {
+        padding: 0 16px;
     }
 
-    .section__title {
-        font-size: 24px;
+    .section {
+        padding-top: 48px;
     }
 
     /* Шапка: логотип над меню */
     .header__inner {
         flex-direction: column;
         align-items: flex-start;
+        justify-content: center;
         gap: 4px;
-        padding-top: 12px;
-        padding-bottom: 12px;
+        height: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
     }
 
     .nav__list {
         gap: 16px;
     }
 
-    /* Фото над текстом: order: -1 ставит фото первым */
+    /* Фото над текстом */
     .about__inner {
-        grid-template-columns: 1fr;
-        gap: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
     }
 
     .about__photo {
-        order: -1;
-        max-width: 200px;
+        flex-basis: auto;
+    }
+
+    .about__img {
+        width: 96px;
+        height: 96px;
     }
 
     .about__title {
-        font-size: 30px;
-    }
-
-    .facts__item {
-        flex-direction: column;
-        gap: 0;
+        font-size: 32px;
     }
 
     .facts__name {
-        flex-basis: auto;
-        font-size: 14px;
+        flex-basis: 130px;
     }
 
     .cards {
         grid-template-columns: 1fr;
     }
 
-    /* Форма добавления — поля друг под другом, кнопка на всю ширину */
+    /* Форма добавления — поля друг под другом */
     .add-work__row {
         flex-direction: column;
     }
 
+    /* Таблица компактнее: меньше отступы и шрифт, чтобы все столбцы помещались */
+    .table {
+        font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px 6px;
+    }
+
     .form {
         grid-template-columns: 1fr;
-        padding: 16px;
+        padding: 16px 16px 0;
     }
 
-    .btn {
-        width: 100%;
+    .form__footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        margin: 8px -16px 0;
+        padding: 12px 16px;
     }
 
-    .table-search {
-        max-width: none;
-    }
-
-    .footer__inner {
-        flex-direction: column;
-        gap: 8px;
-        align-items: flex-start;
+    .choice {
+        display: flex;
+        margin: 0 0 8px;
     }
 }
